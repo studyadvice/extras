@@ -6,14 +6,14 @@
  *   對照表裡找不到的標籤（可能拼錯）：yellow 色
  *   全部通過：一行 green 色字，不會自動消失
  *
- * 對照表由 UIWorld 與 extras 的原始碼掃描產生，元件有增減時需要重新產生。
+ * 對照表由 open 與 extras 的原始碼掃描產生，元件有增減時需要重新產生。
  * 不使用 Shadow DOM，不寫入主控台。
  * ========================================================================= */
 (function () {
   'use strict';
 
   /* ── 對照表（自動產生，請勿手改）──────────────────────────────────────
-     r：u = UIWorld（workforce 為其複本），x = extras
+     r：u = open，x = extras
      o：這個檔案負責的標籤（頁面有其中任何一個，就算用到）
      d：這個檔案會註冊的自訂元素（用來判斷是否成功執行）
      g：這個檔案會建立的全域物件（沒有註冊自訂元素時用來判斷是否成功執行） */
@@ -148,7 +148,7 @@
   ];
   /* 預設網址：頁面沒有同一個 repo 的 script 可參考時使用 */
   var DEFAULT_BASE = {
-    u: 'https://cdn.jsdelivr.net/gh/studyadvice/workforce@keyexpert.org/',
+    u: 'https://cdn.jsdelivr.net/gh/studyadvice/open@main/',
     x: 'https://cdn.jsdelivr.net/gh/studyadvice/extras@main/'
   };
   var BOX_ID = 'component-check-box';
@@ -172,7 +172,7 @@
   function tagList(arr) {
     return arr.map(function (t) { return '<code>&lt;' + esc(t) + '&gt;</code>'; }).join('、');
   }
-  function repoName(k) { return T[k].r === 'x' ? 'extras' : 'UIWorld'; }
+  function repoName(k) { return T[k].r === 'x' ? 'extras' : 'open'; }
 
   /* ── 收集頁面：原始碼（讀得到時）與目前畫面，template 內容一併掃描 ── */
   function rootsOf(doc) {
@@ -268,7 +268,7 @@
       if (/component-check\.js/.test(src)) continue;
       var k = keyOf(src);
       if (k) scripts.push({ key: k, src: list[i].src });
-      else if (/studyadvice\/(workforce|UIWorld|extras)|uiworld/i.test(list[i].src)) notInTable.push(list[i].src);
+      else if (/studyadvice\/(open|extras)[@\/]/i.test(list[i].src)) notInTable.push(list[i].src);
     }
     var loaded = {};
     var order = {};
@@ -416,7 +416,7 @@
       urgent.push('<div class="cc-item cc-u">應載入 <code>bp-styles.css</code>：頁面用到 bp- 開頭的 class</div>');
     }
     res.failed.forEach(function (k) {
-      urgent.push('<div class="cc-item cc-u">載入失敗 <code>' + esc(k) + '</code>：script 有寫，但元件沒有成功執行。請確認網址，或確認這個檔案已經從 UIWorld 同步過去</div>');
+      urgent.push('<div class="cc-item cc-u">載入失敗 <code>' + esc(k) + '</code>：script 有寫，但元件沒有成功執行。請確認網址，或確認這個檔案已經推送到 ' + repoName(k) + '</div>');
     });
     res.unused.forEach(function (k) {
       var why = T[k].o.length ? '頁面沒有 ' + tagList(T[k].o) : '頁面沒有用到它的功能';
