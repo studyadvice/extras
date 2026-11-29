@@ -78,6 +78,7 @@
     'slider-show.js': {'r':'u','o':['extra-note','slider-show'],'d':['slider-show'],'g':[]},
     'sthd/sticky-head.js': {'r':'u','o':['sticky-head'],'d':['sticky-head'],'g':['StickyHead']},
     'story/ui-storyboard.js': {'r':'u','o':['story-do','story-step','ui-storyboard'],'d':['story-do','story-step','ui-storyboard'],'g':['UiStoryboard']},
+    'sub/ui-subtitle.js': {'r':'u','o':['sub-group','sub-line','ui-subtitle'],'d':['sub-group','sub-line','ui-subtitle'],'g':['UiSubtitle']},
     'tbl/ui-table.js': {'r':'u','o':['cell-item','ui-col','ui-group','ui-row','ui-row-enhance','ui-table'],'d':[],'g':['UiTable','UiTableConfig']},
     'tetris/tetris-quiz.js': {'r':'u','o':['tetris-quiz','tetris-quiz-panel'],'d':['tetris-quiz','tetris-quiz-panel'],'g':[]},
     'tfx/text-fx.js': {'r':'u','o':['dissolve-fx','glow-fx','insert-fx','text-fx'],'d':['text-fx'],'g':['TextFx']},
@@ -101,7 +102,7 @@
   /* 多個檔案都能處理的標籤：載入其中任何一個就不算缺 */
   var SHARED = {'mark-fx':['bp-stepper.js','flow/play-maker.js','flow/ui-play.js','flow/ui-stream.js','ladder/ui-detail-ladder.js','layout/ui-cards.js','post/ui-post.js','tbl/ui-table.js','tfx/text-fx.js','vt/v-title.js'],'note-fx':['flow/play-maker.js','flow/ui-play.js','flow/ui-stream.js','post/ui-post.js','tfx/text-fx.js','vt/v-title.js'],'remove-fx':['flow/ui-play.js','flow/ui-stream.js','post/ui-post.js'],'shake-fx':['flow/ui-play.js','tfx/text-fx.js'],'show-fx':['flow/play-maker.js','flow/ui-play.js'],'stamp-fx':['flow/play-maker.js','flow/ui-play.js','flow/ui-stream.js','post/ui-post.js'],'swap-fx':['flow/play-maker.js','flow/ui-play.js','flow/ui-stream.js','post/ui-post.js','tfx/text-fx.js'],'ui-flash':['tbl/ui-table.js','vt/v-title.js'],'ui-trans':['tbl/ui-table.js','vt/v-title.js'],'zoom-fx':['flow/ui-play.js','tfx/text-fx.js']};
   /* 會注入 <c-色名> 樣式的檔案，載入任何一個，色名標籤就有效 */
-  var COLOR_FILES = ['arrow-flow.js','bd/card-badge.js','bp-stepper.js','chunk-demo.js','flow/ui-play.js','flow/ui-stream.js','guide/ui-guide.js','info/info-region.js','ladder/ui-detail-ladder.js','ladder/ui-insight.js','layout/ui-cards.js','layout/ui-steps.js','mini/mini-table.js','note/bp-popnote.js','numeric-list.js','pen/dot-go.js','pen/ink-pen.js','pg/ui-progrid.js','phrase-chip.js','post/ui-post.js','practice-tracker.js','r2/ui-reading2.js','sb/sentence-build.js','slider-show.js','sthd/sticky-head.js','tbl/ui-table.js','tfx/text-fx.js','tl/ui-timeline.js','ui-fillin.js','ui-inputs.js','ui-plus.js'];
+  var COLOR_FILES = ['arrow-flow.js','bd/card-badge.js','bp-stepper.js','chunk-demo.js','flow/ui-play.js','flow/ui-stream.js','guide/ui-guide.js','info/info-region.js','ladder/ui-detail-ladder.js','ladder/ui-insight.js','layout/ui-cards.js','layout/ui-steps.js','mini/mini-table.js','note/bp-popnote.js','numeric-list.js','pen/dot-go.js','pen/ink-pen.js','pg/ui-progrid.js','phrase-chip.js','post/ui-post.js','practice-tracker.js','r2/ui-reading2.js','sb/sentence-build.js','slider-show.js','sthd/sticky-head.js','sub/ui-subtitle.js','tbl/ui-table.js','tfx/text-fx.js','tl/ui-timeline.js','ui-fillin.js','ui-inputs.js','ui-plus.js'];
   var COLORS = ['shell','vanilla','yellow','pink','red','green','blue','indigo','violet','gray','key','calm','quiet','playful','urgent','energetic','dreamy','salmon'];
   /* ── 對照表結束 ── */
 
