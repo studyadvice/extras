@@ -12,6 +12,7 @@
 | `ui-slice/` | `ui-slice.js` | `<ui-slice>` `<ui-cut>` | 斜線分割拼貼：用斜線把矩形切成多個區域，每個區域放一張圖片；支援直線與模擬手繪線。 | [ui-slice/README.md](ui-slice/README.md) | [`ui-slice-demo-11-24-26.html`](ui-slice/ui-slice-demo-11-24-26.html) |
 | `helpers/` | `component-check.js` | 無（用書籤執行） | 錄影前的元件載入檢查：應載入卻沒載入、載入了卻沒用到、重複載入、載入失敗、載入順序，結果顯示在頁面最頂端。 | [helpers/README.md](helpers/README.md) | [`component-check-demo-11-27-26.html`](helpers/component-check-demo-11-27-26.html) |
 | `rw/` | `rect-weave.js` | `<rect-weave>` | 矩形交織裝飾圖：只用水平與垂直線，大小不一的矩形彼此穿過、相連成一團，亂數生成，可用 seed 固定。 | [rw/README.md](rw/README.md) | [`rect-weave-demo-11-25-26.html`](rw/rect-weave-demo-11-25-26.html) |
+| `gs/` | `glass-shatter.js` | `<glass-shatter>` `<glass-under>` | 玻璃破碎動畫：圖片或文字從撞擊點裂開、碎成碎片飛散，可設定破碎密度、強度與持續時間，可露出玻璃後面的內容；支援 link-when，可放在 template 裡。 | [gs/README.md](gs/README.md) | [`glass-shatter-demo-11-29-26.html`](gs/glass-shatter-demo-11-29-26.html) |
 
 ## 使用方式
 

@@ -22,6 +22,7 @@
     'chest/inbox-arrival.js': {'r':'x','o':['inbox-arrival','inbox-mail'],'d':['inbox-arrival','inbox-mail'],'g':['InboxArrival']},
     'chest/treasure-chest.js': {'r':'x','o':['chest-prize','treasure-chest'],'d':['chest-prize','treasure-chest'],'g':['TreasureChest']},
     'chest/ui-opener.js': {'r':'x','o':['ui-opener'],'d':['ui-opener'],'g':['UiOpener']},
+    'gs/glass-shatter.js': {'r':'x','o':['glass-shatter','glass-under'],'d':['glass-shatter'],'g':['GlassShatter']},
     'rw/rect-weave.js': {'r':'x','o':['rect-weave'],'d':['rect-weave'],'g':['RectWeave']},
     'ui-slice/ui-slice.js': {'r':'x','o':['ui-cut','ui-slice'],'d':['ui-slice'],'g':[]},
     'arrow-flow.js': {'r':'u','o':['arrow-flow','branch-option','flow-branch','flow-step'],'d':['arrow-flow','branch-option','flow-branch','flow-step'],'g':['ArrowFlow']},

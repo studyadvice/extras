@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glass-shatter 範例</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #0C0D0C; color: #C6C7BD; font-family: system-ui, "Noto Sans TC", sans-serif; font-size: 1rem; line-height: 1.7; }
+  .page { max-width: 1680px; margin: 0 auto; padding: 32px 38px 120px 38px; }
+  h1 { color: #5DBAE8; font-size: 1.8rem; margin: 0 0 8px 0; }
+  .lead { color: #86877F; margin: 0 0 32px 0; }
+  .sec { margin: 0 0 38px 0; }
+  .sec h2 { color: #E3D322; font-size: 1.3rem; margin: 0 0 6px 0; border-bottom: 1px solid #2D2D2D; padding: 0 0 8px 0; }
+  .desc { color: #86877F; font-size: 0.95rem; margin: 0 0 16px 0; }
+  .cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .stage { background: #161716; border: 1px solid #2D2D2D; border-radius: 8px; padding: 28px; min-width: 0; display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .stage .col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  pre { background: #2D2D2D; color: #DBEDD8; border-radius: 8px; padding: 16px; margin: 0; font-size: 0.8rem; line-height: 1.6; white-space: pre-wrap; }
+  code { color: #FF91D7; }
+  .cap { color: #86877F; font-size: 0.85rem; margin: 0; }
+  .nb { background: #0C0D0C; color: #DBEDD8; border: 1px solid #86877F; border-radius: 6px; padding: 5px 16px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .nb:hover { border-color: #5DBAE8; color: #5DBAE8; }
+  .msg { background: #2D2D2D; color: #71CD76; border-left: 6px solid #71CD76; border-radius: 6px; padding: 16px 20px; font-size: 1.3rem; font-weight: 700; }
+  .inp { width: 100%; max-width: 520px; background: #0C0D0C; color: #DBEDD8; border: 1px solid #86877F; border-radius: 6px; padding: 8px 12px; font: inherit; font-size: 1rem; }
+  .slot { width: 100%; min-height: 120px; }
+  .note { color: #86877F; font-size: 0.9rem; margin: 0; }
+  table.attrs { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.attrs th, table.attrs td { border: 1px solid #2D2D2D; padding: 8px 12px; text-align: left; vertical-align: top; }
+  table.attrs th { background: #2D2D2D; color: #DBEDD8; }
+  table.attrs td:first-child { color: #51DBCF; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>glass-shatter</h1>
+  <p class="lead">把一張圖片或一段文字當成一片玻璃：撞擊點先裂開、裂痕往外蔓延，接著碎成碎片飛散、落下。可以設定破碎密度 <code>density</code>、強度 <code>intensity</code> 與持續時間 <code>duration</code>，支援 link-when，也可以放在 <code>&lt;template&gt;</code> 裡，複製到頁面後才啟動。每個範例的畫面與程式碼由同一段原始碼產生。最後三個 link-when 範例要連網載入 open repo 的 <code>link-when.js</code>，其他範例離線也能用。</p>
+
+  <section class="sec" data-demo>
+    <h2>點一下碎開：圖片與文字</h2>
+    <p class="desc">預設 <code>trigger="click"</code>，撞擊點就是點的位置。寫了 <code>replay</code>，碎完再點一下會復原，可以一直重來。圖片用 <code>src</code>，文字用 <code>text</code>；也可以直接把 <code>&lt;img&gt;</code> 或任何 HTML 放在裡面。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<glass-shatter src="../rw/demo-city.jpg" width="520" replay></glass-shatter>
+<glass-shatter text="I am agree with you." replay></glass-shatter>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>破碎密度 density：2、5（預設）、9</h2>
+    <p class="desc">1 到 10，越大碎片越多、越細。三張用同一個 <code>seed</code>，只差密度；點中央附近比較容易看出差別。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<glass-shatter src="../rw/demo-sunset.jpg" width="300" seed="11" density="2" replay></glass-shatter>
+<glass-shatter src="../rw/demo-sunset.jpg" width="300" seed="11" density="5" replay></glass-shatter>
+<glass-shatter src="../rw/demo-sunset.jpg" width="300" seed="11" density="9" replay></glass-shatter>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>強度 intensity：1、5（預設）、10</h2>
+    <p class="desc">1 到 10。強度小的時候玻璃像是鬆脫，碎片多半往下掉；強度大的時候往四面八方炸開、翻轉得更厲害，撞擊時的震動也比較大。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<glass-shatter text="intensity 1" intensity="1" replay></glass-shatter>
+<glass-shatter text="intensity 5" intensity="5" replay></glass-shatter>
+<glass-shatter text="intensity 10" intensity="10" replay></glass-shatter>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>持續時間 duration 與裂痕 crack</h2>
+    <p class="desc"><code>duration</code> 是碎片從碎開到全部消失的時間（ms），<code>crack</code> 是碎開前裂痕蔓延的時間（ms），整段時間是兩者相加。<code>crack="0"</code> 直接碎開。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<glass-shatter text="duration 900, crack 0" duration="900" crack="0" text-size="1.3" replay></glass-shatter>
+<glass-shatter text="duration 1800（預設）" text-size="1.3" replay></glass-shatter>
+<glass-shatter text="duration 3600, crack 1500" duration="3600" crack="1500" text-size="1.3" replay></glass-shatter>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>撞擊點 origin 與 seed</h2>
+    <p class="desc"><code>trigger="none"</code> 時沒有點擊位置，撞擊點由 <code>origin</code> 決定：<code>center</code>（預設）、<code>random</code>，或寫成「x y」，例如 <code>left top</code>、<code>70% 30%</code>、<code>120 80</code>（px）。按下面的按鈕重播；寫了 <code>seed</code> 每次碎成一樣的形狀，沒寫就每次不同。</p>
+    <div class="cmp">
+      <div class="stage">
+      </div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<div class="col">
+  <glass-shatter class="og" trigger="none" origin="left top" seed="7" src="../rw/demo-dawn.jpg" width="300"></glass-shatter>
+  <p class="cap">origin="left top" seed="7"</p>
+</div>
+<div class="col">
+  <glass-shatter class="og" trigger="none" origin="70% 30%" seed="7" src="../rw/demo-dawn.jpg" width="300"></glass-shatter>
+  <p class="cap">origin="70% 30%" seed="7"</p>
+</div>
+<div class="col">
+  <glass-shatter class="og" trigger="none" origin="random" src="../rw/demo-dawn.jpg" width="300"></glass-shatter>
+  <p class="cap">origin="random"，沒有 seed</p>
+</div>
+    </script>
+    <div class="btns" style="margin:16px 0 0 0"><button type="button" class="nb" id="btn-origin">全部重播</button></div>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>玻璃後面的內容 glass-under</h2>
+    <p class="desc">放在 <code>&lt;glass-under&gt;</code> 裡的內容藏在玻璃後面，碎開時露出來，大小跟玻璃一樣。適合「錯的碎掉、露出對的」。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<glass-shatter text="I am agree with you." text-color="red" intensity="3" replay>
+  <glass-under style="display:flex;align-items:center;justify-content:center;background:#0C0D0C;color:#71CD76;font-size:1.8rem;font-weight:700">I agree with you.</glass-under>
+</glass-shatter>
+<glass-shatter width="390" intensity="7" replay>
+  <img src="../rw/demo-city.jpg" alt="">
+  <glass-under style="display:flex;align-items:center;justify-content:center;background:#2D2D2D;color:#E3D322;font-size:1.6rem;font-weight:700">Part 2：Describing a city</glass-under>
+</glass-shatter>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>碎完之後 after：collapse、remove</h2>
+    <p class="desc">預設 <code>after="space"</code> 留下原本的空間；<code>collapse</code> 高度收起後隱藏，下面的內容往上補；<code>remove</code> 直接從頁面刪除。這兩個不會復原，按按鈕重新產生。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<div class="col" id="after-box">
+  <glass-shatter text="after=&quot;collapse&quot;" after="collapse" text-size="1.3"></glass-shatter>
+  <p class="cap">collapse：這一行會往上補。</p>
+  <glass-shatter text="after=&quot;remove&quot;" after="remove" text-size="1.3"></glass-shatter>
+  <p class="cap">remove：這一行也會往上補。</p>
+</div>
+    </script>
+    <div class="btns" style="margin:16px 0 0 0"><button type="button" class="nb" id="btn-after">重新產生</button></div>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>link-when：碎完接著顯示下一段（glass-shatter 當 source）</h2>
+    <p class="desc">點文字讓它碎開。<code>event="done"</code> 對應 <code>glass-shatter:end</code>，碎片全部消失時觸發；這裡用 <code>exit="remove"</code> 加 <code>in-place</code>，讓正確的句子出現在原本的位置。<code>link-when.js</code> 與 <code>glass-shatter.js</code> 誰先載入都可以。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<div class="col">
+  <glass-shatter id="lw-a" text="Fewer people is coming." text-color="red" intensity="6"></glass-shatter>
+  <div id="lw-b" class="msg" hidden>Fewer people are coming.</div>
+  <p class="cap">第二句在第一句碎完後出現。</p>
+</div>
+<link-when source="#lw-a" event="done" target="#lw-b" do="show"
+           in-place exit="remove" enter="pop"></link-when>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>link-when：按鈕讓圖片碎開（glass-shatter 當 target）</h2>
+    <p class="desc"><code>do="play"</code> 碎開，<code>do="reset"</code> 復原，<code>do="replay"</code> 復原後再碎一次。這裡用 <code>replay</code> 加 <code>once="false"</code>，每按一次都重來。圖片寫 <code>trigger="none"</code>，點圖片本身不會碎。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<div class="col">
+  <button type="button" id="lw-btn" class="nb">碎開</button>
+  <glass-shatter id="lw-g" trigger="none" src="../rw/demo-sunset.jpg" width="390"
+                 intensity="8" density="7"></glass-shatter>
+</div>
+<link-when source="#lw-btn" event="click" target="#lw-g" do="replay" once="false"></link-when>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>放在 template 裡：輸入一句話，按 Enter 讓它碎掉</h2>
+    <p class="desc">link-when 的 <code>do="feed"</code> 把輸入框的內容代入 <code>&lt;template&gt;</code> 的 <code>{text}</code>，複製進下面的區塊。<code>trigger="auto"</code> 的 glass-shatter 出現在畫面中就會自己碎開；每按一次 Enter 換一句。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<div class="col" style="width:100%">
+  <input id="tp-in" class="inp" value="She don't like coffee." placeholder="輸入一句話，按 Enter">
+  <div id="tp-slot" class="slot"></div>
+</div>
+<template id="tp-tpl">
+  <glass-shatter text="{text}" trigger="auto" delay="388" intensity="6"
+                 text-color="playful"></glass-shatter>
+</template>
+<link-when source="#tp-in" event="change" target="#tp-slot" do="feed" template="#tp-tpl"></link-when>
+    </script>
+  </section>
+
+  <section class="sec" data-demo>
+    <h2>放在 template 裡：整段串接一起複製</h2>
+    <p class="desc">template 裡同時有 glass-shatter、glass-under 和另一個 link-when。按按鈕把整段複製進來：圖片自己碎開，露出後面的標題，碎完再出現下一段。再按一次會換成一份新的。</p>
+    <div class="cmp">
+      <div class="stage"></div>
+      <pre></pre>
+    </div>
+    <script type="text/plain" class="demo-src">
+<div class="col" style="width:100%">
+  <button type="button" id="tp2-btn" class="nb">複製進來</button>
+  <div id="tp2-slot" class="slot"></div>
+</div>
+<template id="tp2-tpl">
+  <div class="col">
+    <glass-shatter id="tp2-g" src="../rw/demo-city.jpg" width="390" trigger="auto" delay="600">
+      <glass-under style="display:flex;align-items:center;justify-content:center;background:#2D2D2D;color:#5DBAE8;font-size:1.6rem;font-weight:700">Part 2</glass-under>
+    </glass-shatter>
+    <div id="tp2-next" class="msg" hidden>碎完了，接著出現這一段。</div>
+  </div>
+  <link-when source="#tp2-g" event="done" target="#tp2-next" do="show" enter="slide-up"></link-when>
+</template>
+<link-when source="#tp2-btn" event="click" target="#tp2-slot" do="feed" template="#tp2-tpl"></link-when>
+    </script>
+  </section>
+
+  <section class="sec">
+    <h2>屬性</h2>
+    <table class="attrs">
+      <tr><th>屬性</th><th>預設</th><th>說明</th></tr>
+      <tr><td>density</td><td>5</td><td>破碎密度，1 到 10，越大碎片越多、越細。</td></tr>
+      <tr><td>intensity</td><td>5</td><td>強度，1 到 10，越大飛得越遠、轉得越多；小的時候碎片多半往下掉。</td></tr>
+      <tr><td>duration</td><td>1800</td><td>碎片從碎開到全部消失的時間（ms）。</td></tr>
+      <tr><td>crack</td><td>600</td><td>碎開前裂痕蔓延的時間（ms）；<code>0</code> 直接碎開。</td></tr>
+      <tr><td>origin</td><td>center</td><td>撞擊點：<code>center</code>、<code>random</code>，或「x y」，例如 <code>30% 60%</code>、<code>120 80</code>（px）、<code>left top</code>。<code>trigger="click"</code> 時以點的位置為準。</td></tr>
+      <tr><td>seed</td><td>隨機</td><td>亂數種子，同一個值每次碎成一樣的形狀。同 rect-weave。</td></tr>
+      <tr><td>trigger</td><td>click</td><td><code>click</code> 點一下碎開；<code>auto</code> 捲動到畫面中自動碎開；<code>none</code> 只由 link-when 或程式啟動。同 treasure-chest。</td></tr>
+      <tr><td>delay</td><td>300</td><td><code>trigger="auto"</code> 時，出現在畫面後等多久才開始（ms）。</td></tr>
+      <tr><td>replay</td><td>關</td><td>碎完後再點一下會復原。同 treasure-chest。</td></tr>
+      <tr><td>after</td><td>space</td><td>碎完之後：<code>space</code> 留下空間、<code>collapse</code> 收起後隱藏、<code>remove</code> 從頁面刪除。</td></tr>
+      <tr><td>crack-color</td><td>vanilla</td><td>裂痕與碎片邊緣的顏色。</td></tr>
+      <tr><td>crack-width</td><td>1.5</td><td>裂痕粗細（px）；<code>0</code> 不畫裂痕與邊緣。</td></tr>
+      <tr><td>src</td><td>無</td><td>圖片網址，等於在裡面放一張 <code>&lt;img&gt;</code>。</td></tr>
+      <tr><td>text</td><td>無</td><td>一段文字；可以寫在 link-when 的 template 裡，寫成 <code>text="{text}"</code>。</td></tr>
+      <tr><td>text-color、text-size、text-bg</td><td>vanilla、1.8、bg-alternative</td><td><code>text</code> 的文字顏色、字級（rem）、底色；<code>text-bg="none"</code> 為透明。</td></tr>
+      <tr><td>width</td><td>內容的寬度</td><td>元件寬度，只寫數字為 px；圖片會跟著縮放。</td></tr>
+    </table>
+    <p class="note" style="margin:16px 0 0 0">搭配 link-when：當 source 時 <code>event="done"</code> 對應碎片全部消失；當 target 時 <code>do="play"</code> 碎開、<code>do="reset"</code> 復原、<code>do="replay"</code> 復原後再碎一次。</p>
+  </section>
+</div>
+<script>
+  /* 範例頁用：同一份原始碼同時產生預覽與程式碼 */
+  document.querySelectorAll('section[data-demo]').forEach(function (sec) {
+    var src = sec.querySelector('script.demo-src').textContent.replace(/^\n+/, '').replace(/\s+$/, '');
+    sec.querySelector('pre').textContent = src;
+    sec.querySelector('.stage').innerHTML = src;
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/lw/link-when.js"></script>
+<script src="glass-shatter.js"></script>
+<script>
+  /* 範例頁用的按鈕 */
+  document.getElementById('btn-origin').addEventListener('click', function () {
+    document.querySelectorAll('glass-shatter.og').forEach(function (g) { g.replay(); });
+  });
+  var afterBox = document.getElementById('after-box');
+  var afterHTML = afterBox.innerHTML;
+  document.getElementById('btn-after').addEventListener('click', function () { afterBox.innerHTML = afterHTML; });
+</script>
+</body>
+</html>
