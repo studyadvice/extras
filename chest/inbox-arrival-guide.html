@@ -151,7 +151,7 @@
     <p>標籤之間的內容就是信件內文，可以寫任何 HTML（例如多個 <code>&lt;p&gt;</code>）。列表上顯示的是去掉標籤後的純文字摘要，閱讀窗格顯示完整內容。</p>
 
     <h2 id="buttons">信件內放按鈕與 ui-btn</h2>
-    <p>內文可以放一般按鈕、連結，也可以放 <a href="https://github.com/studyadvice/open">studyadvice/open</a> 的 <code>&lt;ui-btn&gt;</code>（<code>ui-plus.js</code>）。兩支檔案誰先載入都可以。</p>
+    <p>內文可以放一般按鈕、連結，也可以放 openbox 的 <code>&lt;ui-btn&gt;</code>（<code>ui-plus.js</code>）。兩支檔案誰先載入都可以。</p>
     <pre><code>&lt;inbox-mail new from="王老師" subject="Part 2 題卡與提示"&gt;
   &lt;p&gt;這週的題卡：Describe a place you would like to visit.&lt;/p&gt;
   &lt;ui-btn theme="yellow" chevron label-open="收起提示"&gt;看提示&lt;/ui-btn&gt;
@@ -159,7 +159,7 @@
   &lt;ui-btn theme="key" target="open-area" remove-targets="lock-area"&gt;解鎖練習區&lt;/ui-btn&gt;
 &lt;/inbox-mail&gt;
 
-&lt;script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/ui-plus.js"&gt;&lt;/script&gt;
+&lt;!-- ui-plus.js 在 openbox 的根目錄，請依你的網站路徑載入 --&gt;
 &lt;script src="inbox-arrival.js"&gt;&lt;/script&gt;</code></pre>
     <ul>
       <li>開信時，內文是從 <code>&lt;inbox-mail&gt;</code> 整批搬進閱讀窗格，不是複製；關信或改看別封時再搬回去。所以頁面上永遠只有一份內容，<code>id</code> 不會重複，按鈕的 <code>target</code> 寫在信裡或信外都可以。</li>
@@ -198,7 +198,7 @@
     </ul>
 
     <h2 id="lw">搭配 link-when</h2>
-    <p><a href="https://github.com/studyadvice/open">studyadvice/open</a> 的 <code>&lt;link-when&gt;</code> 可以直接串接，不需要修改 link-when.js；兩個檔案誰先載入都可以。</p>
+    <p>openbox 的 <code>&lt;link-when&gt;</code> 可以直接串接，不需要修改 link-when.js；兩個檔案誰先載入都可以。</p>
     <pre><code>&lt;!-- 對話播完 → 收件匣出現並開始收信（do 預設 play） --&gt;
 &lt;link-when source="#lesson" target="#inbox" delay="388" enter="pop"&gt;&lt;/link-when&gt;
 
@@ -207,7 +207,7 @@
 
 &lt;inbox-arrival id="inbox" hidden trigger="none" open-mail&gt; … &lt;/inbox-arrival&gt;
 
-&lt;script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/lw/link-when.js"&gt;&lt;/script&gt;
+&lt;!-- link-when.js 在 openbox 的 lw 資料夾，請依你的網站路徑載入 --&gt;
 &lt;script src="inbox-arrival.js"&gt;&lt;/script&gt;</code></pre>
     <ul>
       <li>收件匣當 target：<code>do="play"</code>（預設）開始播放，<code>do="reset"</code> 回到待機，<code>do="show"</code> 只顯示（搭配 <code>trigger="auto"</code>，顯示後會自動開始）。</li>

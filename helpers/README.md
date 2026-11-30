@@ -29,10 +29,10 @@ javascript:(function(){var s=document.createElement('script');s.src='https://cdn
 
 | 顏色 | 項目 | 說明 |
 | --- | --- | --- |
-| urgent | 應載入卻沒載入 | 頁面用到某個元件的標籤，卻沒有載入它的 js。提示會附上可以直接複製的 `<script>`，網址沿用頁面上同一個 repo 的其他 script。 |
+| urgent | 應載入卻沒載入 | 頁面用到某個元件的標籤，卻沒有載入它的 js。提示會附上可以直接複製的 `<script>`，網址沿用頁面上同一個 repo 的其他 script；openbox 的元件在頁面上沒有其他 openbox 檔案可參考時，只寫出檔案路徑，請依你的網站路徑載入。 |
 | urgent | 載入了卻沒用到 | 載入的 js 負責的標籤，頁面上一個都沒有。 |
 | urgent | 重複載入 | 同一個 js 寫了不只一次。 |
-| urgent | 載入失敗 | script 有寫，但元件沒有成功執行。通常是網址錯誤，或新元件還沒推送到 open 或 extras。 |
+| urgent | 載入失敗 | script 有寫，但元件沒有成功執行。通常是網址錯誤，或新元件還沒推送到 openbox 或 extras。 |
 | urgent | 載入順序 | 例如 `ui-repeat.js` 要放在其他元件前面。 |
 | yellow | 對照表裡沒有 | 找不到的標籤或 studyadvice 的檔案。可能拼錯，或是對照表需要更新。 |
 | green | 全部通過 | 一行綠字，不會自動消失。 |
@@ -46,7 +46,7 @@ javascript:(function(){var s=document.createElement('script');s.src='https://cdn
 
 ## 對照表
 
-對照表寫在 `component-check.js` 開頭，由 open 與 extras 的原始碼掃描產生，記錄每個 js 檔負責哪些標籤、哪些標籤可以由多個檔案處理。
+對照表寫在 `component-check.js` 開頭，由 openbox 與 extras 的原始碼掃描產生，記錄每個 js 檔負責哪些標籤、哪些標籤可以由多個檔案處理。
 
 元件新增、改名或刪除後，請 Claude「重新掃描對照表」，不要手改。
 

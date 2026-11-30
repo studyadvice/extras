@@ -24,7 +24,11 @@
   .pair-label { font-size: 0.8rem; color: var(--gray); margin: 0 0 8px 0; }
   pre.code { margin: 0; padding: 16px; border-radius: 8px; background: #1A1B1A; color: var(--vanilla);
              font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-  iframe.stage { width: 100%; height: 330px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .result { border: 1px solid var(--line); border-radius: 8px; background: var(--alt); padding: 16px 20px; line-height: 1.7; }
+  .result .rt { color: var(--vanilla); font-weight: 700; margin: 0 0 10px 0; }
+  .result .ri { margin: 6px 0 0 0; font-size: 0.95rem; }
+  .result .ri.u { color: var(--urgent); } .result .ri.y { color: var(--yellow); } .result .ri.g { color: var(--green); }
+  .result .rc { margin: 8px 0 0 0; padding: 8px 12px; border-radius: 6px; background: #1A1B1A; color: var(--vanilla); font-family: Consolas, ui-monospace, monospace; font-size: 0.82rem; }
   .bm { display: inline-block; padding: 8px 18px; border: 2px solid var(--key); border-radius: 6px; color: var(--key);
          font-weight: 700; text-decoration: none; cursor: grab; }
   .steps { margin: 12px 0 0 0; padding: 0 0 0 22px; line-height: 1.9; }
@@ -59,31 +63,17 @@
   </section>
 
   <h3 class="part">範例</h3>
-  <p class="lead-note">為了在這一頁同時示範，每個範例頁最後直接寫了 <code>&lt;script src="component-check.js"&gt;</code>。實際使用時不必寫，點書籤就好。</p>
+  <p class="lead-note">下面是四種常見情況的教材頁程式碼，以及點書籤檢查後頁面頂端會顯示的結果。程式碼裡 openbox 的元件只寫路徑，實際網址依你的網站而定。</p>
 
 <section class="demo">
   <h2>1. 缺少元件</h2>
-  <p class="desc">頁面用到 <code>&lt;ui-cards&gt;</code>，卻只載入 <code>text-fx.js</code>。頂端會寫出缺的檔案，並附上可以直接複製的 script。</p>
+  <p class="desc">頁面用到 <code>&lt;ui-cards&gt;</code>，卻只載入 <code>text-fx.js</code>。頂端會寫出缺的檔案，並附上可以直接複製的 script：網址沿用頁面上其他 openbox 檔案的位置；頁面沒有任何 openbox 檔案可參考時，只寫出檔案路徑。</p>
   <div class="pair">
     <div>
-      <p class="pair-label">範例</p>
-      <iframe class="stage" title="缺少元件" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{background:#0C0D0C;color:#C6C7BD;font-family:&quot;微軟正黑體&quot;,&quot;Inter&quot;,sans-serif;margin:0;}main{padding:16px 20px;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
-&lt;text-fx motion=&quot;always&quot;&gt;
-  &lt;p effect=&quot;slide-up&quot;&gt;Mostly reading, usually before bed.&lt;/p&gt;
-&lt;/text-fx&gt;
-&lt;ui-cards cols=&quot;2&quot; flip-toggle flip-color=&quot;key&quot;&gt;
-  &lt;card-item label=&quot;unwind&quot; note=&quot;清單：放鬆&quot;&gt;
-    &lt;card-back&gt;unwind by + V-ing&lt;/card-back&gt;
-  &lt;/card-item&gt;
-  &lt;card-item label=&quot;hectic&quot; note=&quot;清單：忙碌的&quot;&gt;
-    &lt;card-back&gt;things have been hectic&lt;/card-back&gt;
-  &lt;/card-item&gt;
-&lt;/ui-cards&gt;
-
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;/main&gt;
-&lt;script src=&quot;component-check.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe>
+      <p class="pair-label">檢查結果（頁面頂端）</p>
+      <div class="result"><div class="rt">元件檢查</div>
+        <div class="ri u">應載入 layout/ui-cards.js（openbox）：頁面用到 &lt;card-back&gt;、&lt;card-item&gt;、&lt;ui-cards&gt;<div class="rc">&lt;script src="layout/ui-cards.js"&gt;&lt;/script&gt;</div></div>
+      </div>
     </div>
     <div>
       <p class="pair-label">程式碼</p>
@@ -99,7 +89,7 @@
   &lt;/card-item&gt;
 &lt;/ui-cards&gt;
 
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;</pre>
+&lt;script src=&quot;tfx/text-fx.js&quot;&gt;&lt;/script&gt;</pre>
     </div>
   </div>
 </section>
@@ -108,18 +98,11 @@
   <p class="desc"><code>text-fx.js</code> 寫了兩次，<code>ui-stream.js</code> 有載入，但頁面沒有任何 <code>&lt;ui-stream&gt;</code>。</p>
   <div class="pair">
     <div>
-      <p class="pair-label">範例</p>
-      <iframe class="stage" title="載入了卻沒用到、重複載入" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{background:#0C0D0C;color:#C6C7BD;font-family:&quot;微軟正黑體&quot;,&quot;Inter&quot;,sans-serif;margin:0;}main{padding:16px 20px;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
-&lt;text-fx motion=&quot;always&quot;&gt;
-  &lt;p effect=&quot;slide-up&quot;&gt;Mostly reading, usually before bed.&lt;/p&gt;
-&lt;/text-fx&gt;
-
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/flow/ui-stream.js&quot;&gt;&lt;/script&gt;
-&lt;/main&gt;
-&lt;script src=&quot;component-check.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe>
+      <p class="pair-label">檢查結果（頁面頂端）</p>
+      <div class="result"><div class="rt">元件檢查</div>
+        <div class="ri u">載入了卻沒用到 flow/ui-stream.js：頁面沒有 &lt;stream-item&gt;、&lt;stream-role&gt;、&lt;ui-stream&gt;</div>
+        <div class="ri u">重複載入 tfx/text-fx.js：同一個檔案寫了不只一次，請刪掉多的那一行</div>
+      </div>
     </div>
     <div>
       <p class="pair-label">程式碼</p>
@@ -127,9 +110,9 @@
   &lt;p effect=&quot;slide-up&quot;&gt;Mostly reading, usually before bed.&lt;/p&gt;
 &lt;/text-fx&gt;
 
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/flow/ui-stream.js&quot;&gt;&lt;/script&gt;</pre>
+&lt;script src=&quot;tfx/text-fx.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;tfx/text-fx.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;flow/ui-stream.js&quot;&gt;&lt;/script&gt;</pre>
     </div>
   </div>
 </section>
@@ -138,17 +121,10 @@
   <p class="desc"><code>&lt;card-itme&gt;</code> 和 <code>&lt;c-bluee&gt;</code> 不在對照表裡，以黃字提醒。拼錯的標籤不會顯示任何效果，最容易在錄影時才發現。</p>
   <div class="pair">
     <div>
-      <p class="pair-label">範例</p>
-      <iframe class="stage" title="拼錯的標籤" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{background:#0C0D0C;color:#C6C7BD;font-family:&quot;微軟正黑體&quot;,&quot;Inter&quot;,sans-serif;margin:0;}main{padding:16px 20px;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
-&lt;ui-cards cols=&quot;2&quot;&gt;
-  &lt;card-itme label=&quot;unwind&quot;&gt;放鬆&lt;/card-itme&gt;
-  &lt;card-item label=&quot;hectic&quot;&gt;I &lt;c-bluee&gt;usually&lt;/c-bluee&gt; unwind by cooking.&lt;/card-item&gt;
-&lt;/ui-cards&gt;
-
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/layout/ui-cards.js&quot;&gt;&lt;/script&gt;
-&lt;/main&gt;
-&lt;script src=&quot;component-check.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe>
+      <p class="pair-label">檢查結果（頁面頂端）</p>
+      <div class="result"><div class="rt">元件檢查</div>
+        <div class="ri y">對照表裡沒有這些標籤：&lt;c-bluee&gt;、&lt;card-itme&gt;。可能拼錯，或是對照表需要更新</div>
+      </div>
     </div>
     <div>
       <p class="pair-label">程式碼</p>
@@ -157,7 +133,7 @@
   &lt;card-item label=&quot;hectic&quot;&gt;I &lt;c-bluee&gt;usually&lt;/c-bluee&gt; unwind by cooking.&lt;/card-item&gt;
 &lt;/ui-cards&gt;
 
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/layout/ui-cards.js&quot;&gt;&lt;/script&gt;</pre>
+&lt;script src=&quot;layout/ui-cards.js&quot;&gt;&lt;/script&gt;</pre>
     </div>
   </div>
 </section>
@@ -166,25 +142,10 @@
   <p class="desc">載入的元件都有用到，也沒有缺漏，頂端顯示一行綠字，不會自動消失。</p>
   <div class="pair">
     <div>
-      <p class="pair-label">範例</p>
-      <iframe class="stage" title="全部通過" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{background:#0C0D0C;color:#C6C7BD;font-family:&quot;微軟正黑體&quot;,&quot;Inter&quot;,sans-serif;margin:0;}main{padding:16px 20px;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
-&lt;text-fx motion=&quot;always&quot;&gt;
-  &lt;p effect=&quot;slide-up&quot;&gt;Mostly reading, usually before bed.&lt;/p&gt;
-&lt;/text-fx&gt;
-&lt;ui-cards cols=&quot;2&quot; flip-toggle flip-color=&quot;key&quot;&gt;
-  &lt;card-item label=&quot;unwind&quot; note=&quot;清單：放鬆&quot;&gt;
-    &lt;card-back&gt;unwind by + V-ing&lt;/card-back&gt;
-  &lt;/card-item&gt;
-  &lt;card-item label=&quot;hectic&quot; note=&quot;清單：忙碌的&quot;&gt;
-    &lt;card-back&gt;things have been hectic&lt;/card-back&gt;
-  &lt;/card-item&gt;
-&lt;/ui-cards&gt;
-
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/layout/ui-cards.js&quot;&gt;&lt;/script&gt;
-&lt;/main&gt;
-&lt;script src=&quot;component-check.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe>
+      <p class="pair-label">檢查結果（頁面頂端）</p>
+      <div class="result"><div class="rt">元件檢查</div>
+        <div class="ri g">元件檢查通過：載入 2 個元件檔，都有用到，沒有缺漏、重複、失敗或順序問題。</div>
+      </div>
     </div>
     <div>
       <p class="pair-label">程式碼</p>
@@ -200,8 +161,8 @@
   &lt;/card-item&gt;
 &lt;/ui-cards&gt;
 
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/tfx/text-fx.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/gh/studyadvice/open@main/layout/ui-cards.js&quot;&gt;&lt;/script&gt;</pre>
+&lt;script src=&quot;tfx/text-fx.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;layout/ui-cards.js&quot;&gt;&lt;/script&gt;</pre>
     </div>
   </div>
 </section>

@@ -152,86 +152,6 @@
     <div class="btns" style="margin:16px 0 0 0"><button type="button" class="nb" id="btn-after">重新產生</button></div>
   </section>
 
-  <section class="sec" data-demo>
-    <h2>link-when：碎完接著顯示下一段（glass-shatter 當 source）</h2>
-    <p class="desc">點文字讓它碎開。<code>event="done"</code> 對應 <code>glass-shatter:end</code>，碎片全部消失時觸發；這裡用 <code>exit="remove"</code> 加 <code>in-place</code>，讓正確的句子出現在原本的位置。<code>link-when.js</code> 與 <code>glass-shatter.js</code> 誰先載入都可以。</p>
-    <div class="cmp">
-      <div class="stage"></div>
-      <pre></pre>
-    </div>
-    <script type="text/plain" class="demo-src">
-<div class="col">
-  <glass-shatter id="lw-a" text="Fewer people is coming." text-color="red" intensity="6"></glass-shatter>
-  <div id="lw-b" class="msg" hidden>Fewer people are coming.</div>
-  <p class="cap">第二句在第一句碎完後出現。</p>
-</div>
-<link-when source="#lw-a" event="done" target="#lw-b" do="show"
-           in-place exit="remove" enter="pop"></link-when>
-    </script>
-  </section>
-
-  <section class="sec" data-demo>
-    <h2>link-when：按鈕讓圖片碎開（glass-shatter 當 target）</h2>
-    <p class="desc"><code>do="play"</code> 碎開，<code>do="reset"</code> 復原，<code>do="replay"</code> 復原後再碎一次。這裡用 <code>replay</code> 加 <code>once="false"</code>，每按一次都重來。圖片寫 <code>trigger="none"</code>，點圖片本身不會碎。</p>
-    <div class="cmp">
-      <div class="stage"></div>
-      <pre></pre>
-    </div>
-    <script type="text/plain" class="demo-src">
-<div class="col">
-  <button type="button" id="lw-btn" class="nb">碎開</button>
-  <glass-shatter id="lw-g" trigger="none" src="../rw/demo-sunset.jpg" width="390"
-                 intensity="8" density="7"></glass-shatter>
-</div>
-<link-when source="#lw-btn" event="click" target="#lw-g" do="replay" once="false"></link-when>
-    </script>
-  </section>
-
-  <section class="sec" data-demo>
-    <h2>放在 template 裡：輸入一句話，按 Enter 讓它碎掉</h2>
-    <p class="desc">link-when 的 <code>do="feed"</code> 把輸入框的內容代入 <code>&lt;template&gt;</code> 的 <code>{text}</code>，複製進下面的區塊。<code>trigger="auto"</code> 的 glass-shatter 出現在畫面中就會自己碎開；每按一次 Enter 換一句。</p>
-    <div class="cmp">
-      <div class="stage"></div>
-      <pre></pre>
-    </div>
-    <script type="text/plain" class="demo-src">
-<div class="col" style="width:100%">
-  <input id="tp-in" class="inp" value="She don't like coffee." placeholder="輸入一句話，按 Enter">
-  <div id="tp-slot" class="slot"></div>
-</div>
-<template id="tp-tpl">
-  <glass-shatter text="{text}" trigger="auto" delay="388" intensity="6"
-                 text-color="playful"></glass-shatter>
-</template>
-<link-when source="#tp-in" event="change" target="#tp-slot" do="feed" template="#tp-tpl"></link-when>
-    </script>
-  </section>
-
-  <section class="sec" data-demo>
-    <h2>放在 template 裡：整段串接一起複製</h2>
-    <p class="desc">template 裡同時有 glass-shatter、glass-under 和另一個 link-when。按按鈕把整段複製進來：圖片自己碎開，露出後面的標題，碎完再出現下一段。再按一次會換成一份新的。</p>
-    <div class="cmp">
-      <div class="stage"></div>
-      <pre></pre>
-    </div>
-    <script type="text/plain" class="demo-src">
-<div class="col" style="width:100%">
-  <button type="button" id="tp2-btn" class="nb">複製進來</button>
-  <div id="tp2-slot" class="slot"></div>
-</div>
-<template id="tp2-tpl">
-  <div class="col">
-    <glass-shatter id="tp2-g" src="../rw/demo-city.jpg" width="390" trigger="auto" delay="600">
-      <glass-under style="display:flex;align-items:center;justify-content:center;background:#2D2D2D;color:#5DBAE8;font-size:1.6rem;font-weight:700">Part 2</glass-under>
-    </glass-shatter>
-    <div id="tp2-next" class="msg" hidden>碎完了，接著出現這一段。</div>
-  </div>
-  <link-when source="#tp2-g" event="done" target="#tp2-next" do="show" enter="slide-up"></link-when>
-</template>
-<link-when source="#tp2-btn" event="click" target="#tp2-slot" do="feed" template="#tp2-tpl"></link-when>
-    </script>
-  </section>
-
   <section class="sec">
     <h2>屬性</h2>
     <table class="attrs">
@@ -253,7 +173,7 @@
       <tr><td>text-color、text-size、text-bg</td><td>vanilla、1.8、bg-alternative</td><td><code>text</code> 的文字顏色、字級（rem）、底色；<code>text-bg="none"</code> 為透明。</td></tr>
       <tr><td>width</td><td>內容的寬度</td><td>元件寬度，只寫數字為 px；圖片會跟著縮放。</td></tr>
     </table>
-    <p class="note" style="margin:16px 0 0 0">搭配 link-when：當 source 時 <code>event="done"</code> 對應碎片全部消失；當 target 時 <code>do="play"</code> 碎開、<code>do="reset"</code> 復原、<code>do="replay"</code> 復原後再碎一次。</p>
+    <p class="note" style="margin:16px 0 0 0">搭配 openbox 的 link-when（這一頁沒有載入，寫法見 README）：當 source 時 <code>event="done"</code> 對應碎片全部消失；當 target 時 <code>do="play"</code> 碎開、<code>do="reset"</code> 復原、<code>do="replay"</code> 復原後再碎一次。</p>
   </section>
 </div>
 <script>
@@ -264,7 +184,6 @@
     sec.querySelector('.stage').innerHTML = src;
   });
 </script>
-<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/lw/link-when.js"></script>
 <script src="glass-shatter.js"></script>
 <script>
   /* 範例頁用的按鈕 */

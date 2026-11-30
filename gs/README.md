@@ -1,11 +1,11 @@
 # glass-shatter
 
-`<glass-shatter>` 把一張圖片或一段文字當成一片玻璃：撞擊點先裂開、裂痕往外蔓延，接著碎成碎片飛散、落下。可以設定破碎密度、強度與持續時間，支援 [studyadvice/open](https://github.com/studyadvice/open) 的 `<link-when>`，也可以放在 `<template>` 裡，複製到頁面後才啟動。元件不使用 Shadow DOM，不需要任何外部資源，離線也能用。
+`<glass-shatter>` 把一張圖片或一段文字當成一片玻璃：撞擊點先裂開、裂痕往外蔓延，接著碎成碎片飛散、落下。可以設定破碎密度、強度與持續時間，支援 openbox 的 `<link-when>`，也可以放在 `<template>` 裡，複製到頁面後才啟動。元件不使用 Shadow DOM，不需要任何外部資源，離線也能用。
 
 | 檔案 | 標籤 | 用途 |
 | --- | --- | --- |
 | `glass-shatter.js` | `<glass-shatter>` `<glass-under>` | 玻璃破碎動畫。 |
-| `glass-shatter-demo-11-29-26.html` | | 範例：點擊碎開、密度、強度、持續時間、撞擊點、玻璃後面的內容、碎完之後、搭配 link-when、放在 template 裡。圖片借用 `../rw/` 的範例圖。 |
+| `glass-shatter-demo-11-29-26.html` | | 範例：點擊碎開、密度、強度、持續時間、撞擊點、玻璃後面的內容、碎完之後。搭配 link-when 與放在 template 裡的寫法見下方說明。圖片借用 `../rw/` 的範例圖。 |
 
 ## 快速開始
 
@@ -63,7 +63,7 @@
 
 ## 搭配 link-when
 
-`link-when.js` 與 `glass-shatter.js` 誰先載入都可以，不需要修改 link-when.js。
+link-when 是 openbox 的元件，檔案在 openbox 的 `lw/link-when.js`，請依你的網站路徑另外載入。`link-when.js` 與 `glass-shatter.js` 誰先載入都可以，不需要修改 link-when.js。
 
 - 當 source：`event="done"` 對應碎片全部消失的時候。
 - 當 target：`do="play"` 碎開、`do="reset"` 復原、`do="replay"` 復原後再碎一次。已經碎掉時 `do="play"` 不作用，要重來請用 `replay`。

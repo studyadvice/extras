@@ -84,7 +84,7 @@
 | --- | --- | --- |
 | `rect-weave:end` | `{ seed }` | 畫線動畫結束。 |
 
-搭配 [studyadvice/open](https://github.com/studyadvice/open) 的 `<link-when>`：`event="done"` 對應 `rect-weave:end`，`do="replay"` 重播畫線動畫。兩個檔案誰先載入都可以。
+搭配 openbox 的 `<link-when>`：`event="done"` 對應 `rect-weave:end`，`do="replay"` 重播畫線動畫。兩個檔案誰先載入都可以。
 
 ## 規則
 

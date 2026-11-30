@@ -43,10 +43,10 @@
 <div class="alert-zone" id="alert-zone"></div>
 <div class="page">
   <h1>inbox-arrival：收件匣收到新郵件</h1>
-  <p class="lead-note">收件匣先顯示既有郵件，鈴鐺搖晃、未讀數加一，新郵件從列表頂端滑入並亮起；可以加通知卡、讓游標移過去點開新郵件。完結後可以顯示或刪除指定元素，也能用 link-when 串接。每個範例的「畫面」與「程式碼」由同一段原始碼產生。單一 <code>inbox-arrival.js</code>，CSS 內建，不用 Shadow DOM。完整屬性見 <a href="inbox-arrival-guide.html">說明網頁</a>。</p>
+  <p class="lead-note">收件匣先顯示既有郵件，鈴鐺搖晃、未讀數加一，新郵件從列表頂端滑入並亮起；可以加通知卡、讓游標移過去點開新郵件。完結後可以顯示或刪除指定元素，也能搭配 openbox 的 link-when 串接，信件內文也能放 openbox 的 ui-btn（寫法見說明網頁，這一頁沒有載入）。每個範例的「畫面」與「程式碼」由同一段原始碼產生。單一 <code>inbox-arrival.js</code>，CSS 內建，不用 Shadow DOM。完整屬性見 <a href="inbox-arrival-guide.html">說明網頁</a>。</p>
 
   <section class="demo" data-demo>
-    <h2>範例 7：側欄寬度與骨架列上限，做成單字表</h2>
+    <h2>範例 6：側欄寬度與骨架列上限，做成單字表</h2>
     <p class="desc"><code>sidebar</code> 切換左側欄：<code>narrow</code> 只剩圖示，未讀數變成小圓點；<code>medium</code> 是預設；<code>wide</code> 比較寬鬆；<code>none</code> 不顯示側欄。<code>filler-max</code> 搭配預設的 <code>filler="auto"</code>，限制最多補幾列骨架。上面的單字表用 <code>narrow</code>，既有單字 2 個，原本會補 6 列骨架，<code>filler-max="2"</code> 讓它只補 2 列。下面兩個是 <code>wide</code> 和 <code>none</code> 的樣子。</p>
     <div class="pair">
       <div><p class="pair-label">畫面</p><div class="stage"></div></div>
@@ -84,35 +84,6 @@
 
 修改後：sidebar 可選 narrow、medium、wide、none；filler-max 限制 auto 最多補幾列
 &lt;inbox-arrival sidebar="narrow" filler-max="2"&gt;</code></pre>
-  </section>
-
-  <section class="demo" data-demo>
-    <h2>範例 8：信件內放 ui-btn</h2>
-    <p class="desc">信件內文可以放 open repo 的 <code>&lt;ui-btn&gt;</code>。開信時內文是搬進閱讀窗格，不是複製，所以 <code>id</code> 只有一份、按鈕一定按得動；關掉信件再打開，按鈕維持上次的狀態。按「再收一次」或上方的「重來」，信件裡的按鈕和它們影響過的元素一起回到起點，「解鎖練習區」刪掉的鎖也會放回來。這個範例要連網載入 open repo 的 <code>ui-plus.js</code>。</p>
-    <div class="btns"><button type="button" data-reset="#btn-demo">重來</button></div>
-    <div class="pair">
-      <div><p class="pair-label">畫面</p><div class="stage"></div></div>
-      <div><p class="pair-label">程式碼</p><pre class="code"><code></code></pre></div>
-    </div>
-    <script type="text/plain" class="demo-src">
-<inbox-arrival id="btn-demo" cursor replay>
-  <inbox-mail from="教務處" subject="期末報告繳交方式" time="昨天">請上傳 PDF 至課程平台。</inbox-mail>
-  <inbox-mail new from="王老師" subject="Part 2 題卡與提示" attach="cue-card.pdf">
-    <p>這週的題卡：Describe a place you would like to visit.</p>
-    <ui-btn icon="bi-lightbulb" icon-active="bi-lightbulb-fill" theme="yellow" chevron label-open="收起提示">看提示</ui-btn>
-    <div hidden><p style="margin:12px 0 0 0">先說地點和原因，再描述你想在那裡做的事。</p></div>
-    <p style="margin:18px 0 0 0"><ui-btn icon="bi-unlock" theme="key" target="ib-open" remove-targets="ib-lock">解鎖練習區</ui-btn></p>
-  </inbox-mail>
-</inbox-arrival>
-<div id="ib-lock" class="lock">練習區尚未解鎖：請在信裡按「解鎖練習區」。</div>
-<div id="ib-open" class="unlock" hidden><b>練習區</b>　開始錄音前，先計時一分鐘準備。</div>
-    </script>
-    <p class="pair-label" style="margin:16px 0 8px 0">修改前後對照</p>
-    <pre class="code"><code>修改前：開信時複製內文，ui-btn 看不到或按不動，id 會重複，重播時刪掉的元素回不來
-this.read.innerHTML = `... &lt;div class="ia-r-body"&gt;${m.html}&lt;/div&gt; ...`;
-
-修改後：開信時把 &lt;inbox-mail&gt; 的節點搬進閱讀窗格，關信時搬回；reset() 一併呼叫 UiBtn.reset(this)
-while (m.el.firstChild) body.append(m.el.firstChild);</code></pre>
   </section>
 
   <section class="demo" data-demo>
@@ -218,29 +189,6 @@ while (m.el.firstChild) body.append(m.el.firstChild);</code></pre>
     </script>
   </section>
 
-  <section class="demo" data-demo>
-    <h2>範例 6：搭配 link-when，對話播完收信，收完信出現下一步</h2>
-    <p class="desc">按對話的「播放」。收件匣當 target 時 <code>do="play"</code>（預設）會開始播放；當 source 時 <code>event="done"</code> 等到動畫完結。<code>link-when.js</code> 與 <code>inbox-arrival.js</code> 誰先載入都可以。這個範例要連網載入 open repo 的 ui-stream 與 link-when，其他範例離線也能用。</p>
-    <div class="pair">
-      <div><p class="pair-label">畫面</p><div class="stage"></div></div>
-      <div><p class="pair-label">程式碼</p><pre class="code"><code></code></pre></div>
-    </div>
-    <script type="text/plain" class="demo-src">
-<ui-stream id="lw-s" controls height="200" avatar-size="36" bubble-width="86">
-  <stream-role name="student" label="Amy" color="violet" initials="A" side="left" data-style="outline"></stream-role>
-  <stream-role name="teacher" label="老師" color="key" initials="T" side="right" data-style="filled"></stream-role>
-  <stream-item from="student">Have you checked your email?</stream-item>
-  <stream-item from="teacher" typed>還沒，我來看看有沒有新信。</stream-item>
-</ui-stream>
-<inbox-arrival id="lw-i" hidden trigger="none" open-mail>
-  <inbox-mail from="學務處" subject="宿舍抽籤結果" time="昨天">恭喜抽中！</inbox-mail>
-  <inbox-mail new from="王老師" subject="模擬考成績" time="剛剛">整體 7.0，口說進步最多。</inbox-mail>
-</inbox-arrival>
-<div id="lw-msg" class="msg" hidden>下一步：預約一對一口說回饋</div>
-<link-when source="#lw-s" target="#lw-i" delay="388" enter="pop"></link-when>
-<link-when source="#lw-i" target="#lw-msg" do="show" delay="300" enter="slide-up"></link-when>
-    </script>
-  </section>
 </div>
 
 <script>
@@ -278,9 +226,6 @@ document.addEventListener('inbox-arrival:done', e => {
   setTimeout(() => box.remove(), 3500);
 });
 </script>
-<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/flow/ui-stream.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/lw/link-when.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/ui-plus.js"></script>
 <script src="inbox-arrival.js"></script>
 </body>
 </html>

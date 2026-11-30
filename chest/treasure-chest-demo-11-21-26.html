@@ -30,7 +30,6 @@
   .stage .note-box { width: 100%; text-align: center; color: var(--vanilla); border: 1px dashed var(--gray); border-radius: 8px; padding: 12px; margin: 0; }
   .stage figure { margin: 0; text-align: center; }
   .stage figcaption { margin: 6px 0 0 0; color: var(--yellow); font-family: Consolas, ui-monospace, monospace; font-size: 0.85rem; }
-  .stage .chain { width: 100%; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
   .stage .msg { border: 2px solid var(--green); color: var(--green); border-radius: 12px; padding: 12px 20px; font-size: 1.1rem; font-weight: 700; }
   .stage .lock { border: 2px dashed var(--gray); color: var(--gray); border-radius: 12px; padding: 14px 20px; width: 100%; }
   .stage .unlock { border: 2px solid var(--green); color: var(--vanilla); border-radius: 12px; padding: 14px 20px; width: 100%; }
@@ -448,29 +447,6 @@
     </script>
   </section>
 
-  <section class="demo" data-demo>
-    <h2>搭配 link-when：對話播完開寶箱，寶箱開完出現下一課</h2>
-    <p class="desc">按對話的「播放」。寶箱當 target 時 <code>do="play"</code>（預設）會開箱；當 source 時 <code>event="done"</code> 等到開箱動畫完成。<code>link-when.js</code> 與 <code>treasure-chest.js</code> 誰先載入都可以。這個範例要連網載入 open repo 的 ui-stream 與 link-when，其他範例離線也能用。</p>
-    <div class="pair">
-      <div><p class="pair-label">畫面</p><div class="stage"></div></div>
-      <div><p class="pair-label">程式碼</p><pre class="code"><code></code></pre></div>
-    </div>
-    <script type="text/plain" class="demo-src">
-<div class="chain">
-  <ui-stream id="lw-s" controls height="200" avatar-size="34" bubble-width="86">
-    <stream-role name="student" label="Amy" color="violet" initials="A" side="left" data-style="outline"></stream-role>
-    <stream-role name="teacher" label="老師" color="key" initials="T" side="right" data-style="filled"></stream-role>
-    <stream-item from="student">I go to the river every weekend.</stream-item>
-    <stream-item from="teacher" typed>完全正確，every 後面接單數。</stream-item>
-  </ui-stream>
-  <treasure-chest id="lw-c" hidden trigger="none" size="200"><chest-prize>+30 XP</chest-prize></treasure-chest>
-  <div id="lw-msg" class="msg" hidden>獎勵已入帳，下一課：語塊表</div>
-  <link-when source="#lw-s" target="#lw-c" delay="400" enter="pop"></link-when>
-  <link-when source="#lw-c" target="#lw-msg" do="show" delay="300" enter="slide-up"></link-when>
-</div>
-    </script>
-  </section>
-
   <h2 class="part">各圖形的預設值</h2>
   <section class="demo">
     <table class="ref">
@@ -589,8 +565,6 @@ document.addEventListener('treasure-chest:opened', e => {
 });
 document.addEventListener('treasure-chest:reset', e => queue('treasure-chest:reset', ' → ' + e.target.type));
 </script>
-<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/flow/ui-stream.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/studyadvice/open@main/lw/link-when.js"></script>
 <script src="treasure-chest.js"></script>
 </body>
 </html>

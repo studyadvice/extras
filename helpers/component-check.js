@@ -6,14 +6,14 @@
  *   對照表裡找不到的標籤（可能拼錯）：yellow 色
  *   全部通過：一行 green 色字，不會自動消失
  *
- * 對照表由 open 與 extras 的原始碼掃描產生，元件有增減時需要重新產生。
+ * 對照表由 openbox 與 extras 的原始碼掃描產生，元件有增減時需要重新產生。
  * 不使用 Shadow DOM，不寫入主控台。
  * ========================================================================= */
 (function () {
   'use strict';
 
   /* ── 對照表（自動產生，請勿手改）──────────────────────────────────────
-     r：u = open，x = extras
+     r：u = openbox，x = extras
      o：這個檔案負責的標籤（頁面有其中任何一個，就算用到）
      d：這個檔案會註冊的自訂元素（用來判斷是否成功執行）
      g：這個檔案會建立的全域物件（沒有註冊自訂元素時用來判斷是否成功執行） */
@@ -146,9 +146,9 @@
     ['bd/badge-targets.js', 'flow/ui-stream.js', 'stream-item[badge-reveal-targets], stream-item[badge-remove-targets]'],
     ['flow/ui-stream-beyond.js', 'flow/ui-stream.js', 'stream-item[avatar-glow], stream-item[reveal-pause]']
   ];
-  /* 預設網址：頁面沒有同一個 repo 的 script 可參考時使用 */
+  /* 預設網址：頁面沒有同一個 repo 的 script 可參考時使用。
+     openbox 的檔案不寫網址，只用文字寫出路徑，由使用者依自己的網站路徑載入 */
   var DEFAULT_BASE = {
-    u: 'https://cdn.jsdelivr.net/gh/studyadvice/open@main/',
     x: 'https://cdn.jsdelivr.net/gh/studyadvice/extras@main/'
   };
   var BOX_ID = 'component-check-box';
@@ -172,7 +172,7 @@
   function tagList(arr) {
     return arr.map(function (t) { return '<code>&lt;' + esc(t) + '&gt;</code>'; }).join('、');
   }
-  function repoName(k) { return T[k].r === 'x' ? 'extras' : 'open'; }
+  function repoName(k) { return T[k].r === 'x' ? 'extras' : 'openbox'; }
 
   /* ── 收集頁面：原始碼（讀得到時）與目前畫面，template 內容一併掃描 ── */
   function rootsOf(doc) {
@@ -268,7 +268,7 @@
       if (/component-check\.js/.test(src)) continue;
       var k = keyOf(src);
       if (k) scripts.push({ key: k, src: list[i].src });
-      else if (/studyadvice\/(open|extras)[@\/]/i.test(list[i].src)) notInTable.push(list[i].src);
+      else if (/studyadvice\/(openbox|open|extras)[@\/]/i.test(list[i].src)) notInTable.push(list[i].src);
     }
     var loaded = {};
     var order = {};
@@ -375,6 +375,7 @@
   /* ── 顯示 ── */
   function scriptTag(k, base) {
     var b = base[T[k].r] || DEFAULT_BASE[T[k].r];
+    if (!b) return '<div class="cc-code">' + esc(repoName(k) + ' 的 ' + k + '（請依你的網站路徑載入）') + '</div>';
     return '<div class="cc-code">' + esc('<script src="' + b + k + '"></script>') + '</div>';
   }
 
