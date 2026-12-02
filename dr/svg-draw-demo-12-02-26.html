@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svg-draw 範例</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #0C0D0C; color: #C6C7BD; font-family: system-ui, "Noto Sans TC", sans-serif; font-size: 1rem; line-height: 1.7; min-width: 988px; }
+  .page { max-width: 1600px; margin: 0 auto; padding: 32px 38px 120px 38px; }
+  h1 { color: #51DBCF; font-size: 1.8rem; margin: 0 0 8px 0; }
+  .lead { color: #A3C4BC; margin: 0 0 20px 0; }
+  code { color: #FFA987; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px 0; }
+  .toc a { color: #DBEDD8; border: 1px solid #86877F; border-radius: 20px; padding: 5px 15px; font-size: 0.9rem; text-decoration: none; }
+  .toc a:hover { border-color: #51DBCF; color: #51DBCF; }
+  .part { margin: 0 0 50px 0; }
+  .part > h2 { font-size: 1.5rem; color: #E3D322; margin: 0 0 6px 0; padding: 0 0 8px 0; border-bottom: 1px solid #2D2D2D; }
+  .part > .desc { color: #86877F; font-size: 0.95rem; margin: 0 0 20px 0; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .stage { border: 1px solid #2D2D2D; border-radius: 8px; padding: 20px; min-width: 0; }
+  .side { min-width: 0; }
+  .cap { font-size: 0.8rem; color: #86877F; margin: 0 0 6px 0; }
+  .code-box { border: 1px solid #2D2D2D; border-radius: 8px; padding: 16px; margin: 0; background: #0C0D0C; max-height: 520px; overflow: auto; }
+  .code-box code { font-size: 0.8rem; white-space: pre; color: #A3C4BC; font-family: ui-monospace, monospace; }
+  .ref { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .ref th, .ref td { border-bottom: 1px solid #2D2D2D; padding: 8px 12px; text-align: left; vertical-align: top; color: #DBEDD8; }
+  .ref th { color: #51DBCF; }
+  .ref td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>svg-draw 範例</h1>
+  <p class="lead">把一個 SVG 圖示複製成多個大小與旋轉角度明顯不同的圖示，隨機散佈在指定尺寸的畫面上，按「下載 PNG 與 SVG」同時取得兩種檔案。每按一次「重新產生」就換一組排列。圖示可以用 Bootstrap Icons 名稱、本地 SVG 路徑，或直接把檔案拖到預覽區。每個範例左邊是實際元件，右邊是同一段原始碼。</p>
+  <nav class="toc">
+    <a href="#local">本地 SVG</a><a href="#bi">Bootstrap Icons</a><a href="#pin">固定某個圖示的位置</a><a href="#wide">橫幅與自訂數量</a><a href="#drop">只用拖放</a><a href="#ref">屬性速查</a>
+  </nav>
+
+  <section class="part" id="local" data-demo>
+    <h2>本地 SVG：1920 的六分之一寬</h2>
+    <p class="desc"><code>src</code> 指定檔案路徑，<code>width="1/6"</code> 代表 1920 的六分之一，也就是 320 像素。底色與圖示色預設就是 <code>bg-alternative</code> 和 <code>yellow</code>。網頁必須透過網址開啟才讀得到本地檔案；直接雙擊開啟時，請改用「選擇 SVG」或拖放。</p>
+    <div class="grid2">
+      <div class="stage"></div>
+      <div class="side"><p class="cap">HTML</p><pre class="code-box"><code></code></pre></div>
+    </div>
+    <script type="text/plain" class="demo-src">
+<svg-draw src="bomb.svg" width="1/6" height="1080"
+          bg="bg-alternative" color="yellow" filename="mines"></svg-draw>
+    </script>
+  </section>
+
+  <section class="part" id="bi" data-demo>
+    <h2>Bootstrap Icons</h2>
+    <p class="desc"><code>icon</code> 寫圖示名稱，前面加不加 <code>bi-</code> 都可以。圖示從 jsDelivr 讀取，需要連網；網站已有本地圖示資料夾時，用 <code>icon-base</code> 指向那個資料夾。</p>
+    <div class="grid2">
+      <div class="stage"></div>
+      <div class="side"><p class="cap">HTML</p><pre class="code-box"><code></code></pre></div>
+    </div>
+    <script type="text/plain" class="demo-src">
+<svg-draw icon="bi-star-fill" width="1/5" height="1080"
+          bg="base" color="key" preview="360"></svg-draw>
+    </script>
+  </section>
+
+  <section class="part" id="pin" data-demo>
+    <h2>固定某個圖示的位置</h2>
+    <p class="desc"><code>pin</code> 寫「哪一個」加「垂直位置」。哪一個可以是 <code>smallest</code>（最小）、<code>largest</code>（最大）或由大到小的序號。垂直位置以百分比計，由上往下。設了 <code>pin</code> 之後，整組不再自動移到垂直中央。</p>
+    <div class="grid2">
+      <div class="stage"></div>
+      <div class="side"><p class="cap">HTML</p><pre class="code-box"><code></code></pre></div>
+    </div>
+    <script type="text/plain" class="demo-src">
+<svg-draw src="bomb.svg" width="432" height="1080"
+          pin="smallest 65%" spread="0.6"></svg-draw>
+    </script>
+  </section>
+
+  <section class="part" id="wide" data-demo>
+    <h2>橫幅與自訂數量</h2>
+    <p class="desc">高度也能寫分數，以 1080 計算。<code>count</code> 是數量範圍，<code>size</code> 是大小範圍（相對畫面寬高中較短的一邊），<code>seed</code> 固定後每次都畫出同一張。</p>
+    <div class="grid2">
+      <div class="stage"></div>
+      <div class="side"><p class="cap">HTML</p><pre class="code-box"><code></code></pre></div>
+    </div>
+    <script type="text/plain" class="demo-src">
+<svg-draw icon="balloon-fill" width="1920" height="1/3"
+          bg="bg-alternative" color="pink" count="9-12"
+          size="0.2-0.6" spread="0.9" seed="20261202" preview="200"></svg-draw>
+    </script>
+  </section>
+
+  <section class="part" id="drop" data-demo>
+    <h2>只用拖放</h2>
+    <p class="desc">不寫 <code>icon</code> 與 <code>src</code> 時，元件會提示你選擇檔案。把 SVG 拖到預覽區，或按「選擇 SVG」即可。</p>
+    <div class="grid2">
+      <div class="stage"></div>
+      <div class="side"><p class="cap">HTML</p><pre class="code-box"><code></code></pre></div>
+    </div>
+    <script type="text/plain" class="demo-src">
+<svg-draw width="1/6" height="1080" color="violet" preview="300"></svg-draw>
+    </script>
+  </section>
+
+  <section class="part" id="ref">
+    <h2>屬性速查</h2>
+    <table class="ref">
+      <thead><tr><th>屬性</th><th>預設</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td><code>src</code></td><td>無</td><td>本地 SVG 檔案路徑。和 <code>icon</code> 同時寫時以 <code>src</code> 為準。</td></tr>
+        <tr><td><code>icon</code></td><td>無</td><td>Bootstrap Icons 名稱，例如 <code>star-fill</code> 或 <code>bi-star-fill</code>。</td></tr>
+        <tr><td><code>icon-base</code></td><td>jsDelivr 的 bootstrap-icons 1.13.1</td><td>讀取 Bootstrap Icons 的資料夾網址。</td></tr>
+        <tr><td><code>width</code></td><td><code>320</code></td><td>像素，或以 1920 計算的分數，例如 <code>1/6</code>。</td></tr>
+        <tr><td><code>height</code></td><td><code>1080</code></td><td>像素，或以 1080 計算的分數，例如 <code>1/2</code>。</td></tr>
+        <tr><td><code>bg</code></td><td><code>bg-alternative</code></td><td>底色：色票名稱或任何 CSS 顏色。</td></tr>
+        <tr><td><code>color</code></td><td><code>yellow</code></td><td>圖示色：色票名稱或任何 CSS 顏色。原圖的顏色全部換成這個顏色。</td></tr>
+        <tr><td><code>count</code></td><td><code>6-8</code></td><td>圖示數量，可寫範圍或單一數字。</td></tr>
+        <tr><td><code>size</code></td><td><code>0.18-0.5</code></td><td>圖示大小範圍，相對畫面寬高中較短的一邊。</td></tr>
+        <tr><td><code>spread</code></td><td><code>0.65</code></td><td>整組可佔的高度比例。數字越大越分散。</td></tr>
+        <tr><td><code>gap</code></td><td><code>0.05</code></td><td>圖示之間的最小間距，相對畫面較短的一邊。</td></tr>
+        <tr><td><code>pin</code></td><td>無</td><td>固定某個圖示的垂直位置，例如 <code>smallest 65%</code>、<code>largest 30%</code>、<code>2 50%</code>。</td></tr>
+        <tr><td><code>seed</code></td><td>隨機</td><td>亂數種子。目前的 seed 顯示在按鈕旁，填進這個屬性就能重現同一張圖。</td></tr>
+        <tr><td><code>preview</code></td><td><code>500</code></td><td>預覽高度（像素）。只影響畫面上的預覽，下載的檔案一律是原尺寸。</td></tr>
+        <tr><td><code>filename</code></td><td><code>svg-draw</code></td><td>下載檔名開頭，後面會接上寬、高與 seed。</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+/* 由同一段原始碼同時產生實例與程式碼，確保範例與程式碼一致 */
+(() => {
+  const dedent = s => {
+    const lines = s.replace(/^\n+|\s+$/g, '').split('\n');
+    const ind = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^\s*/)[0].length));
+    return lines.map(l => l.slice(ind)).join('\n');
+  };
+  document.querySelectorAll('[data-demo]').forEach(sec => {
+    const src = dedent(sec.querySelector('script.demo-src').textContent);
+    sec.querySelector('.code-box code').textContent = src;
+    sec.querySelector('.stage').insertAdjacentHTML('beforeend', src);
+  });
+})();
+</script>
+<script src="svg-draw.js?v=12-02-26"></script>
+</body>
+</html>
