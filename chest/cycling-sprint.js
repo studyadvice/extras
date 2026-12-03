@@ -44,7 +44,7 @@
 
   if (customElements.get('cycling-sprint')) return;
 
-  const PALETTE = { base:'#0C0D0C', shell:'#C6C7BD', vanilla:'#DBEDD8', yellow:'#E3D322', pink:'#FF91D7', red:'#EF6661', green:'#71CD76', blue:'#5DBAE8', indigo:'#778CE1', violet:'#B484E8', gray:'#86877F', key:'#51DBCF', calm:'#A3C4BC', quiet:'#8EA4DE', playful:'#FFA987', urgent:'#FF2E63', energetic:'#B6FF00', dreamy:'#C394CD', salmon:'#FFC88A', 'bg-alternative':'#2D2D2D' };
+  const PALETTE = { base:'#0C0D0C', shell:'#C6C7BD', vanilla:'#DBEDD8', yellow:'#E3D322', pink:'#FF91D7', red:'#EF6661', green:'#71CD76', blue:'#5DBAE8', brave:'#4F8BFF', violet:'#B484E8', gray:'#86877F', key:'#51DBCF', calm:'#A3C4BC', quiet:'#8EA4DE', sage:'#96AE76', playful:'#FFA987', urgent:'#FF2E63', energetic:'#B6FF00', dreamy:'#C394CD', salmon:'#FFC88A', 'bg-alternative':'#2D2D2D' };
   const color = v => { if (!v) return ''; const t = String(v).trim(); return PALETTE[t.toLowerCase()] || t; };
   const num = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? n : d; };
   const hex = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
@@ -151,7 +151,7 @@ cycling-sprint .cs-hint.off{display:none;}
         size: clamp(num(a('size'), 640), 240, 1600), trigger: a('trigger', 'click'), delay: num(a('delay'), 300),
         duration: clamp(num(a('duration'), 5200), 2000, 20000), rivals: clamp(Math.round(num(a('rivals'), 2)), 0, 2),
         hint: a('hint', '點擊衝刺'), replay: this.hasAttribute('replay') && a('replay') !== 'false', radius: num(a('radius'), 14),
-        jersey: color(a('jersey', 'yellow')), shorts: color(a('shorts', 'indigo')), helmet: color(a('helmet-color', 'vanilla')),
+        jersey: color(a('jersey', 'yellow')), shorts: color(a('shorts', 'brave')), helmet: color(a('helmet-color', 'vanilla')),
         bike: color(a('bike-color', 'red')), skin: color(a('skin-color', 'salmon')),
         skyTop: color(a('sky-top', 'base')), skyBottom: color(a('sky-bottom', 'bg-alternative')), tape: color(a('tape-color', 'pink')),
         gate: a('gate-text', 'FINISH'), crowd: a('crowd', 'true') !== 'false', confetti: Math.max(0, Math.round(num(a('confetti'), 80))),
@@ -294,7 +294,7 @@ cycling-sprint .cs-hint.off{display:none;}
         for (let x = 0; x <= W + 8; x += 8) { const wx = x + cam * par; c.lineTo(x, base - amp * (0.55 + 0.3 * Math.sin(wx * f1) + 0.15 * Math.sin(wx * f2 + 1.3))); }
         c.lineTo(W, H); c.closePath(); c.fill();
       };
-      hills(0.1, H * 0.48, H * 0.2, 0.004, 0.011, mix(PALETTE.indigo, o.skyBottom, 0.22));
+      hills(0.1, H * 0.48, H * 0.2, 0.004, 0.011, mix(PALETTE.brave, o.skyBottom, 0.22));
       hills(0.24, H * 0.55, H * 0.13, 0.0065, 0.019, mix(PALETTE.green, '#0C0D0C', 0.26));
       /* 草地、路面、護欄 */
       c.fillStyle = mix(PALETTE.green, '#0C0D0C', 0.2); c.fillRect(0, y0 - H * 0.04, W, H * 0.04 + 1);

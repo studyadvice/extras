@@ -39,7 +39,7 @@
 
   if (customElements.get('treasure-chest')) return;
 
-  const PALETTE = { base:'#0C0D0C', shell:'#C6C7BD', vanilla:'#DBEDD8', yellow:'#E3D322', pink:'#FF91D7', red:'#EF6661', green:'#71CD76', blue:'#5DBAE8', indigo:'#778CE1', violet:'#B484E8', gray:'#86877F', key:'#51DBCF', calm:'#A3C4BC', quiet:'#8EA4DE', playful:'#FFA987', urgent:'#FF2E63', energetic:'#B6FF00', dreamy:'#C394CD', salmon:'#FFC88A', 'bg-alternative':'#2D2D2D' };
+  const PALETTE = { base:'#0C0D0C', shell:'#C6C7BD', vanilla:'#DBEDD8', yellow:'#E3D322', pink:'#FF91D7', red:'#EF6661', green:'#71CD76', blue:'#5DBAE8', brave:'#4F8BFF', violet:'#B484E8', gray:'#86877F', key:'#51DBCF', calm:'#A3C4BC', quiet:'#8EA4DE', sage:'#96AE76', playful:'#FFA987', urgent:'#FF2E63', energetic:'#B6FF00', dreamy:'#C394CD', salmon:'#FFC88A', 'bg-alternative':'#2D2D2D' };
   const color = v => { if (!v) return ''; const t = String(v).trim(); return PALETTE[t.toLowerCase()] || t; };
   const num = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? n : d; };
   const hex = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
@@ -57,7 +57,7 @@
   const ingotPath = (x, y, r) => `M${x - 1.3 * r},${y - 0.2 * r} Q${x - 1.3 * r},${y - 0.95 * r} ${x - 0.8 * r},${y - 0.75 * r} Q${x},${y - 0.1 * r} ${x + 0.8 * r},${y - 0.75 * r} Q${x + 1.3 * r},${y - 0.95 * r} ${x + 1.3 * r},${y - 0.2 * r} Q${x + 1.1 * r},${y + 0.9 * r} ${x},${y + 0.9 * r} Q${x - 1.1 * r},${y + 0.9 * r} ${x - 1.3 * r},${y - 0.2 * r} Z`;
   const CONFETTI = ['yellow', 'pink', 'key', 'green', 'blue', 'violet', 'playful', 'salmon', 'energetic'].map(c => PALETTE[c]);
   /* 文字粒子專用的 11 色：色相盡量分散。word-colors="auto" 時使用 */
-  const WORD_COLORS = ['red', 'playful', 'yellow', 'energetic', 'green', 'key', 'blue', 'indigo', 'violet', 'pink', 'urgent'].map(c => PALETTE[c]);
+  const WORD_COLORS = ['red', 'playful', 'yellow', 'energetic', 'green', 'key', 'blue', 'brave', 'violet', 'pink', 'urgent'].map(c => PALETTE[c]);
   /* word-colors 屬性：沒寫 = 維持原本隨機；auto = 內建 11 色；也可自訂，例如 "red, key, #FFA987"。第 n 個詞固定用第 n 個顏色，詞比顏色多時輪流重複 */
   const parseWordColors = v => {
     const s = String(v || '').trim();
@@ -208,7 +208,7 @@ ${[[20, 24], [180, 24], [20, 156], [180, 156]].map(p => `<circle cx="${p[0]}" cy
   const isoL = (x, y, z) => [x - y, (x + y) / 2 - z];
   /* 汽車：一個車身方塊加一個車窗方塊。ax 是行進軸（x 或 y），dir 是方向，看得見的那一端：往前開是車頭燈，往後開是車尾燈 */
   const carSVG = (ax, dir, col, ink) => {
-    const L = 10, W = 5, lx = ax === 'x' ? L : W, ly = ax === 'x' ? W : L, H = 3.4, win = mix(PALETTE.indigo, '#000000', 0.5);
+    const L = 10, W = 5, lx = ax === 'x' ? L : W, ly = ax === 'x' ? W : L, H = 3.4, win = mix(PALETTE.brave, '#000000', 0.5);
     const box = (x0, y0, x1, y1, z0, z1, cT, cR, cL) => `<path d="${poly([isoL(x1, y0, z0), isoL(x1, y1, z0), isoL(x1, y1, z1), isoL(x1, y0, z1)])}" fill="${cR}"/><path d="${poly([isoL(x0, y1, z0), isoL(x1, y1, z0), isoL(x1, y1, z1), isoL(x0, y1, z1)])}" fill="${cL}"/><path d="${poly([isoL(x0, y0, z1), isoL(x1, y0, z1), isoL(x1, y1, z1), isoL(x0, y1, z1)])}" fill="${cT}"/>`;
     const off = -dir * 0.8, cx0 = ax === 'x' ? off - 2.5 : -lx / 2 + 0.7, cx1 = ax === 'x' ? off + 2.5 : lx / 2 - 0.7, cy0 = ax === 'x' ? -ly / 2 + 0.7 : off - 2.5, cy1 = ax === 'x' ? ly / 2 - 0.7 : off + 2.5;
     const lc = dir > 0 ? PALETTE.yellow : PALETTE.red, lamp = yc => ax === 'x'
@@ -571,9 +571,9 @@ ${digits}
 
     /* ── 新聞快報：老電視頂上的警示燈轉起來，螢幕像映像管一樣展開，彩條之後切到新聞畫面，NEWS 條從左邊滑入 ── */
     news: {
-      main: '#778CE1', trim: '#C6C7BD', items: 'news', count: 22, hint: '點擊收看', burst: 0.9, cover: '',
+      main: '#4F8BFF', trim: '#C6C7BD', items: 'news', count: 22, hint: '點擊收看', burst: 0.9, cover: '',
       svg(o, c, id) {
-        const ink = c.ink, red = PALETTE.urgent, navy = mix(PALETTE.indigo, '#000000', 0.28), sea = mix(PALETTE.indigo, '#000000', 0.5), txt = String(o.cover || '').trim();
+        const ink = c.ink, red = PALETTE.urgent, navy = mix(PALETTE.brave, '#000000', 0.28), sea = mix(PALETTE.brave, '#000000', 0.5), txt = String(o.cover || '').trim();
         const bars = ['shell', 'yellow', 'key', 'green', 'pink', 'red', 'blue'].map(n => PALETTE[n]);
         const scan = Array.from({ length: 14 }, (_, i) => `M30,${64 + i * 6} H134`).join(' ');
         const barRects = bars.map((col, i) => `<rect x="${(30 + i * 104 / 7).toFixed(2)}" y="60" width="${(104 / 7 + 0.4).toFixed(2)}" height="56" fill="${col}"/>`).join('');
@@ -740,7 +740,7 @@ ${tassel}
       <path d="M-16,2 L4,2 L-8,10.5 L-16,6 Z" fill="${W}" stroke="${ink}" stroke-width="1.4" stroke-linejoin="round"/>
       <path d="M-19,-4 L8,-4 Q17,-3.6 19.5,0 Q17,3.6 8,4 L-19,4 Z" fill="${W}" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M-19,2 L9,2 Q16,2.4 19,0.6 Q17,3.6 8,4 L-19,4 Z" fill="${ink}"/>
-      <path d="M9,-3.2 L13.5,-3 Q16,-2 16.6,-0.8 L9,-0.8 Z" fill="${mix(PALETTE.indigo, '#000000', 0.45)}"/>
+      <path d="M9,-3.2 L13.5,-3 Q16,-2 16.6,-0.8 L9,-0.8 Z" fill="${mix(PALETTE.brave, '#000000', 0.45)}"/>
       <rect x="-12" y="-4" width="3.2" height="3" fill="${PALETTE.red}"/>
       <rect x="-22" y="-2.6" width="3.4" height="5.2" rx="1" fill="${ink}"/>
     </g>
@@ -813,8 +813,8 @@ ${tassel}
   <path d="${rails}" fill="${PALETTE.shell}" stroke="${ink}" stroke-width="0.3"/>
   <g class="tc-car" stroke="${ink}" stroke-linejoin="round" stroke-width="0.8">
     <path class="tc-cs" fill="${mix(ground, '#000000', 0.45)}" stroke="none"/>
-    <path class="tc-sd" fill="${mix('#F4F3EC', '#000000', 0.78)}"/><path class="tc-sdw" fill="${mix(PALETTE.indigo, '#000000', 0.45)}" stroke="none"/><path class="tc-sds" fill="${o.main}" stroke="none"/><path class="tc-sdk" fill="${ink}" stroke="none"/>
-    <path class="tc-fr" fill="#F4F3EC"/><path class="tc-frs" fill="${o.main}" stroke="none"/><path class="tc-frw" fill="${mix(PALETTE.indigo, '#000000', 0.45)}" stroke="none"/><path class="tc-frl" fill="${PALETTE.yellow}" stroke="none"/><path class="tc-frk" fill="${ink}" stroke="none"/><path class="tc-frg" fill="${PALETTE.red}" stroke="none"/>
+    <path class="tc-sd" fill="${mix('#F4F3EC', '#000000', 0.78)}"/><path class="tc-sdw" fill="${mix(PALETTE.brave, '#000000', 0.45)}" stroke="none"/><path class="tc-sds" fill="${o.main}" stroke="none"/><path class="tc-sdk" fill="${ink}" stroke="none"/>
+    <path class="tc-fr" fill="#F4F3EC"/><path class="tc-frs" fill="${o.main}" stroke="none"/><path class="tc-frw" fill="${mix(PALETTE.brave, '#000000', 0.45)}" stroke="none"/><path class="tc-frl" fill="${PALETTE.yellow}" stroke="none"/><path class="tc-frk" fill="${ink}" stroke="none"/><path class="tc-frg" fill="${PALETTE.red}" stroke="none"/>
     <path class="tc-rf" fill="${mix(o.trim, '#FFFFFF', 0.7)}"/><path class="tc-rfl" fill="${mix(o.trim, '#000000', 0.55)}" stroke="none"/>
   </g>
 </g>${sceneFrame(c, id)}`;
@@ -973,8 +973,8 @@ ${tassel}
   <path d="${flat(-110, -11, 110, 11)} ${flat(-11, -110, 11, 110)}" fill="${asphalt}"/>
   <path d="${center}" fill="none" stroke="${PALETTE.yellow}" stroke-width="1" stroke-dasharray="4 3"/>
   <path d="${zA} ${zB}" fill="${PALETTE.vanilla}"/>
-  ${box(-42, 18, -18, 42, 10, mix(PALETTE.calm, '#FFFFFF', 0.8), mix(PALETTE.calm, '#000000', 0.8), mix(PALETTE.calm, '#000000', 0.68), mix(PALETTE.indigo, '#000000', 0.5))}
-  ${box(18, -42, 42, -18, 16, mix(PALETTE.quiet, '#FFFFFF', 0.8), mix(PALETTE.quiet, '#000000', 0.8), mix(PALETTE.quiet, '#000000', 0.68), mix(PALETTE.indigo, '#000000', 0.5))}
+  ${box(-42, 18, -18, 42, 10, mix(PALETTE.calm, '#FFFFFF', 0.8), mix(PALETTE.calm, '#000000', 0.8), mix(PALETTE.calm, '#000000', 0.68), mix(PALETTE.brave, '#000000', 0.5))}
+  ${box(18, -42, 42, -18, 16, mix(PALETTE.quiet, '#FFFFFF', 0.8), mix(PALETTE.quiet, '#000000', 0.8), mix(PALETTE.quiet, '#000000', 0.68), mix(PALETTE.brave, '#000000', 0.5))}
   ${store}
   <g class="tc-dyn" stroke-linejoin="round">${pole}${tree(27, 27)}${tree(38, 22)}${tree(24, 38)}${tree(37, 37)}</g>
 </g>${sceneFrame(c, id)}`;
@@ -1002,7 +1002,7 @@ ${tassel}
       },
       mk(r, svg) { const g = document.createElementNS(NS, 'g'); g.innerHTML = svg; r.dyn.appendChild(g); return g; },
       step(r, dt) {
-        const S = r.sim, rnd = S.rnd, ph = this.phase(S.time + dt), pal = ['red', 'blue', 'yellow', 'shell', 'pink', 'green', 'indigo', 'salmon', 'violet', 'key'].map(n => PALETTE[n]), ink = '#0C0D0C';
+        const S = r.sim, rnd = S.rnd, ph = this.phase(S.time + dt), pal = ['red', 'blue', 'yellow', 'shell', 'pink', 'green', 'brave', 'salmon', 'violet', 'key'].map(n => PALETTE[n]), ink = '#0C0D0C';
         S.time += dt;
         /* ── 車流：每個車道各自生車，前車太近就減速，紅燈與黃燈停在停止線前 ── */
         S.lanes.forEach(L => {

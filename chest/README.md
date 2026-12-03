@@ -66,7 +66,7 @@
 所有顏色屬性都可以寫色票名稱或任何 CSS 顏色，例如：
 
 ```html
-<treasure-chest type="trophy" chest-color="indigo" trim-color="shell" gold="quiet" light="#F2F5FF" prize-color="shell">
+<treasure-chest type="trophy" chest-color="brave" trim-color="shell" gold="quiet" light="#F2F5FF" prize-color="shell">
   <chest-prize>銀盃</chest-prize>
 </treasure-chest>
 ```
