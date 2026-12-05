@@ -18,6 +18,12 @@ ui-slice .ui-slice-alert.is-warning strong{color:#E3D322;}
 ui-slice .ui-slice-debug text{font-family:system-ui,sans-serif;font-size:0.75rem;fill:#8EA4DE;}
 ui-slice .ui-slice-debug text.is-cut{fill:#FF91D7;font-weight:700;}
 ui-slice .ui-slice-debug text.is-region{fill:#E3D322;font-size:0.95rem;font-weight:700;}
+ui-slice .ui-slice-save{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px;opacity:0;transition:opacity .2s;}
+ui-slice:hover .ui-slice-save,ui-slice .ui-slice-save:focus-within,ui-slice .ui-slice-save.is-busy{opacity:1;}
+ui-slice .ui-slice-save button{margin:0;padding:4px 12px;background:#0C0D0C;color:#DBEDD8;border:1px solid #4F8BFF;border-radius:4px;font:600 0.8rem/1.6 system-ui,sans-serif;cursor:pointer;}
+ui-slice .ui-slice-save button:hover{background:#4F8BFF;color:#0C0D0C;}
+ui-slice .ui-slice-save button:disabled{cursor:wait;background:#2D2D2D;color:#C6C7BD;}
+ui-slice .ui-slice-save-msg{position:absolute;top:44px;right:10px;z-index:2;max-width:70%;margin:0;padding:8px 12px;background:#2D2D2D;color:#DBEDD8;border:1px solid #EF6661;border-left:6px solid #EF6661;border-radius:6px;font-size:0.85rem;line-height:1.5;}
 `;
 
   const injectStyle = () => {
@@ -174,6 +180,36 @@ ui-slice .ui-slice-debug text.is-region{fill:#E3D322;font-size:0.95rem;font-weig
     return { area: Math.abs(a), cx: cx / (6 * a), cy: cy / (6 * a) };
   }
 
+  /* 匯出用：把圖片轉成 data URI 內嵌，同一網址只轉一次 */
+  const dataCache = new Map();
+  function toDataURI(src) {
+    if (/^data:/i.test(src)) return Promise.resolve(src);
+    if (!dataCache.has(src)) {
+      const job = fetch(src, { mode: 'cors' })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(b => new Promise((ok, ng) => {
+          const fr = new FileReader();
+          fr.onload = () => ok(fr.result);
+          fr.onerror = ng;
+          fr.readAsDataURL(b);
+        }));
+      job.catch(() => dataCache.delete(src));
+      dataCache.set(src, job);
+    }
+    return dataCache.get(src);
+  }
+
+  function triggerDownload(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   const pathD = (pts, close) => 'M' + pts.map(p => f2(p[0]) + ' ' + f2(p[1])).join(' L') + (close ? ' Z' : '');
 
   function parseFocus(v) {
@@ -187,7 +223,7 @@ ui-slice .ui-slice-debug text.is-region{fill:#E3D322;font-size:0.95rem;font-weig
 
   class UiSlice extends HTMLElement {
     static get observedAttributes() {
-      return ['ratio', 'line', 'gap', 'gap-color', 'stroke', 'stroke-width', 'seed', 'roughness', 'sketch-level', 'divisions', 'frame', 'debug'];
+      return ['ratio', 'line', 'gap', 'gap-color', 'stroke', 'stroke-width', 'seed', 'roughness', 'sketch-level', 'divisions', 'frame', 'debug', 'save-as'];
     }
 
     constructor() {
@@ -207,11 +243,14 @@ ui-slice .ui-slice-debug text.is-region{fill:#E3D322;font-size:0.95rem;font-weig
       }
       this.appendChild(this._stage);
       this._applyRatio();
+      this._buildBar();
       this._ro = new ResizeObserver(this._schedule);
       this._ro.observe(this);
       this._mo = new MutationObserver(ms => {
-        const outside = ms.some(m => !this._stage.contains(m.target) &&
-          !(m.type === 'childList' && [...m.addedNodes, ...m.removedNodes].every(n => n === this._stage)));
+        const own = n => n === this._stage || n === this._bar || n === this._msg;
+        const inside = n => own(n) || [this._stage, this._bar, this._msg].some(e => e && e.contains(n));
+        const outside = ms.some(m => !inside(m.target) &&
+          !(m.type === 'childList' && [...m.addedNodes, ...m.removedNodes].every(own)));
         if (outside) this._schedule();
       });
       this._mo.observe(this, { childList: true, subtree: true, attributes: true });
@@ -227,7 +266,112 @@ ui-slice .ui-slice-debug text.is-region{fill:#E3D322;font-size:0.95rem;font-weig
 
     attributeChangedCallback(name) {
       if (name === 'ratio') this._applyRatio();
+      if (name === 'save-as') { if (this.isConnected) this._buildBar(); return; }
       this._schedule();
+    }
+
+    /* 下載按鈕：save-as="svg png"，只寫一種就只出現一顆 */
+    _buildBar() {
+      if (this._bar) { this._bar.remove(); this._bar = null; }
+      if (!this.hasAttribute('save-as')) return;
+      const raw = String(this.getAttribute('save-as') || '').toLowerCase();
+      const kinds = ['svg', 'png'].filter(k => !raw.trim() || raw.split(/[\s,]+/).includes(k));
+      if (!kinds.length) return;
+      const bar = document.createElement('div');
+      bar.className = 'ui-slice-save';
+      kinds.forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = k.toUpperCase();
+        b.title = `下載 ${k.toUpperCase()}`;
+        b.addEventListener('click', () => this.save(k));
+        bar.appendChild(b);
+      });
+      this._bar = bar;
+      this.appendChild(bar);
+    }
+
+    _notice(text) {
+      if (this._msg) this._msg.remove();
+      clearTimeout(this._msgTimer);
+      const m = document.createElement('p');
+      m.className = 'ui-slice-save-msg';
+      m.textContent = text;
+      this._msg = m;
+      this.appendChild(m);
+      this._msgTimer = setTimeout(() => { m.remove(); if (this._msg === m) this._msg = null; }, 6000);
+    }
+
+    /* 產生可獨立開啟的 SVG 字串：圖片內嵌、不含 debug 標示 */
+    async toSVG() {
+      if (this._raf) { cancelAnimationFrame(this._raf); this.render(); }
+      const svg = this._stage && this._stage.querySelector('svg');
+      if (!svg) throw new Error('目前沒有可匯出的圖，請先修正設定錯誤');
+      const XLINK = 'http://www.w3.org/1999/xlink';
+      const c = svg.cloneNode(true);
+      c.querySelectorAll('.ui-slice-debug').forEach(e => e.remove());
+      c.setAttributeNS('http://www.w3.org/2000/xmlns/', 'xmlns:xlink', XLINK);
+      const fails = [];
+      await Promise.all([...c.querySelectorAll('image')].map(async im => {
+        const src = im.getAttribute('href');
+        try {
+          const d = await toDataURI(src);
+          /* 只寫 xlink:href，舊版繪圖軟體也讀得到，檔案也不會因為重複內嵌而變大 */
+          im.removeAttribute('href');
+          im.setAttributeNS(XLINK, 'xlink:href', d);
+        } catch (e) {
+          fails.push(src);
+        }
+      }));
+      if (fails.length) {
+        const err = new Error(`有 ${fails.length} 張圖片無法讀取（可能是跨網域限制，或用 file:// 直接開啟網頁）`);
+        err.fails = fails;
+        throw err;
+      }
+      return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(c);
+    }
+
+    async toPNG(scale) {
+      const k = Math.max(0.1, num(scale, num(this.getAttribute('save-scale'), 2)));
+      const text = await this.toSVG();
+      const svg = this._stage.querySelector('svg');
+      const W = num(svg.getAttribute('width'), this.clientWidth);
+      const H = num(svg.getAttribute('height'), this.clientHeight);
+      const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml;charset=utf-8' }));
+      try {
+        const im = await new Promise((ok, ng) => {
+          const i = new Image();
+          i.onload = () => ok(i);
+          i.onerror = () => ng(new Error('SVG 轉成圖片時失敗'));
+          i.src = url;
+        });
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(W * k);
+        cv.height = Math.round(H * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        return await new Promise((ok, ng) => cv.toBlob(b => b ? ok(b) : ng(new Error('PNG 產生失敗')), 'image/png'));
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async save(kind) {
+      const type = String(kind || 'png').toLowerCase() === 'svg' ? 'svg' : 'png';
+      const name = (this.getAttribute('save-name') || 'ui-slice').replace(/\.(svg|png)$/i, '');
+      const btns = this._bar ? [...this._bar.querySelectorAll('button')] : [];
+      btns.forEach(b => { b.disabled = true; });
+      if (this._bar) this._bar.classList.add('is-busy');
+      try {
+        const blob = type === 'svg'
+          ? new Blob([await this.toSVG()], { type: 'image/svg+xml;charset=utf-8' })
+          : await this.toPNG();
+        triggerDownload(blob, `${name}.${type}`);
+      } catch (e) {
+        this._notice(`下載失敗：${e.message || e}`);
+      } finally {
+        btns.forEach(b => { b.disabled = false; });
+        if (this._bar) this._bar.classList.remove('is-busy');
+      }
     }
 
     _applyRatio() {

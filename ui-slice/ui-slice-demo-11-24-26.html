@@ -27,6 +27,62 @@
   <p class="lead-note mb-5">長、寬各分成 10 等分，用 <code>&lt;ui-cut&gt;</code> 定義分割線，<code>&lt;img&gt;</code> 依區域編號放入圖片。區域編號規則：重心由上往下，同高再由左往右。</p>
 
 
+  <!-- 新增：下載 SVG／PNG -->
+  <section class="demo-block">
+    <h2>下載 SVG／PNG：save-as</h2>
+    <p class="lead-note">加上 <code>save-as</code>，滑鼠移到圖上時右上角會出現下載按鈕。SVG 會把圖片內嵌進檔案，可以單獨開啟或丟進繪圖軟體；PNG 依 <code>save-scale</code> 放大輸出，預設 2 倍。debug 標示與提示框不會被匯出。</p>
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-7">
+        <h3 class="recipe-title">兩顆按鈕都要</h3>
+        <ui-slice ratio="16/9" line="sketch" sketch-level="strong" seed="12" gap="8" save-as="svg png" save-name="slice-sunset">
+          <ui-cut from="top:6" to="bottom:5"></ui-cut>
+          <ui-cut from="cut1:5" to="right:5"></ui-cut>
+          <img src="../rw/demo-sunset.jpg" region="2">
+          <img src="../rw/demo-city.jpg">
+          <img src="../rw/demo-dawn.jpg">
+        </ui-slice>
+      </div>
+      <div class="col-lg-5">
+<pre class="code"><span class="tag">&lt;ui-slice</span> <span class="attr">ratio</span>="16/9" <span class="attr">line</span>="sketch" <span class="attr">sketch-level</span>="strong"
+          <span class="attr">seed</span>="12" <span class="attr">gap</span>="8"
+          <span class="attr">save-as</span>="svg png" <span class="attr">save-name</span>="slice-sunset"<span class="tag">&gt;</span>
+  <span class="tag">&lt;ui-cut</span> <span class="attr">from</span>="top:6" <span class="attr">to</span>="bottom:5"<span class="tag">&gt;&lt;/ui-cut&gt;</span>
+  <span class="tag">&lt;ui-cut</span> <span class="attr">from</span>="cut1:5" <span class="attr">to</span>="right:5"<span class="tag">&gt;&lt;/ui-cut&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>="a.jpg" <span class="attr">region</span>="2"<span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>="b.jpg"<span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>="c.jpg"<span class="tag">&gt;</span>
+<span class="tag">&lt;/ui-slice&gt;</span>
+
+&lt;!-- 下載後的檔名 --&gt;
+slice-sunset.svg
+slice-sunset.png</pre>
+      </div>
+      <div class="col-lg-7">
+        <h3 class="recipe-title">只要 PNG，輸出 3 倍大</h3>
+        <ui-slice ratio="1:1" gap="12" frame="12" stroke-width="0" save-as="png" save-scale="3" save-name="square-3x">
+          <ui-cut from="top:8" to="left:8"></ui-cut>
+          <ui-cut from="bottom:3" to="right:3"></ui-cut>
+          <img src="../rw/demo-sunset.jpg">
+          <img src="../rw/demo-city.jpg">
+          <img src="../rw/demo-dawn.jpg">
+        </ui-slice>
+      </div>
+      <div class="col-lg-5">
+<pre class="code"><span class="tag">&lt;ui-slice</span> <span class="attr">ratio</span>="1:1" <span class="attr">gap</span>="12" <span class="attr">frame</span>="12" <span class="attr">stroke-width</span>="0"
+          <span class="attr">save-as</span>="png" <span class="attr">save-scale</span>="3" <span class="attr">save-name</span>="square-3x"<span class="tag">&gt;</span>
+  <span class="tag">&lt;ui-cut</span> <span class="attr">from</span>="top:8" <span class="attr">to</span>="left:8"<span class="tag">&gt;&lt;/ui-cut&gt;</span>
+  <span class="tag">&lt;ui-cut</span> <span class="attr">from</span>="bottom:3" <span class="attr">to</span>="right:3"<span class="tag">&gt;&lt;/ui-cut&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>="a.jpg"<span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>="b.jpg"<span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>="c.jpg"<span class="tag">&gt;</span>
+<span class="tag">&lt;/ui-slice&gt;</span>
+
+&lt;!-- 畫面寬 600px 時，PNG 為 1800 × 1800 --&gt;</pre>
+        <p class="lead-note" style="margin-top:16px;">圖片放在別的網域時，對方必須允許跨網域讀取，否則會顯示「下載失敗」。直接用 file:// 開啟網頁也無法讀取本機圖片，請透過網頁伺服器開啟。</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 新增：常用版型與外觀 -->
   <section class="demo-block">
     <h2>常用版型與外觀</h2>
